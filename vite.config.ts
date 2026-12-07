@@ -17,8 +17,8 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
       },
       manifest: {
-        name: "苏墨儿",
-        short_name: "苏墨儿",
+        name: "语音陪伴助手",
+        short_name: "语音助手",
         description: "固定人设、可控记忆的睡前语音陪伴应用",
         theme_color: "#0d1515",
         background_color: "#0d1515",

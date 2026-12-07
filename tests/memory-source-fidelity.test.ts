@@ -8,7 +8,7 @@ const check=(content:string,quote:string,extra:Record<string,unknown>={})=>evide
  {source:'dream',evidence:[quote],contextTurns:[{role:'user',content:quote}],...extra});
 
 describe('原话保真与规则范围',()=>{
- it('问助手是否记得用户生日，不能把资料主体改成助手',()=>{for(const q of ['你记得我的生日吗？','你知道我在哪出生吗？','苏墨儿你记得我的家乡吗？'])expect(memoryQueryWorlds(q)).toEqual(['real']);expect(memoryQueryWorlds('苏墨儿被我采纳的身世里，她的父亲做什么？')).toEqual(['fictional']);});
+ it('问助手是否记得用户生日，不能把资料主体改成助手',()=>{for(const q of ['你记得我的生日吗？','你知道我在哪出生吗？','语音陪伴助手你记得我的家乡吗？'])expect(memoryQueryWorlds(q)).toEqual(['real']);expect(memoryQueryWorlds('语音陪伴助手被我采纳的身世里，她的父亲做什么？')).toEqual(['fictional']);});
  it('陪聊到能睡着的终点可换成入睡之前，不能丢失其他限定条件',()=>{
   expect(check('用户希望助手在自己困倦、能够入睡之前持续陪自己聊天。','你要和我聊天，聊到困了我才能睡着呀，你要一直和我聊天。')).toBe(true);
   expect(check('用户希望助手一直聊天。','只有周末才陪我聊天。')).toBe(false);

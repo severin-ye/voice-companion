@@ -15,7 +15,7 @@ const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const powershell = process.platform === "win32" ? "pwsh.exe" : "pwsh";
 // Retained legacy gate helpers are tested for historical receipt compatibility.
 // The active product/release entry is now scripts/build-flutter.ps1.
-const packagedExePath = join(root, "release", "win-unpacked", "苏墨儿.exe");
+const packagedExePath = join(root, "release", "win-unpacked", "语音陪伴助手.exe");
 
 export const releaseSteps: ReleaseStep[] = [
   {

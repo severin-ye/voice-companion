@@ -2,7 +2,7 @@ import {expect,it} from 'vitest';
 import {filterClosedCollectionContinuation,normalizeKnownReplyScope} from '../server/chat.js';
 
 it('preserves the closed state in the frozen H26 first turn without forbidding a fresh batch',()=>{
- const user='来写一小段虚构日常：你是苏墨儿，我和你在旧照相馆整理底片。你刚把散落的底片装进纸袋，这个动作已经完成。请用你的第一人称接着写。';
+ const user='来写一小段虚构日常：你是语音陪伴助手，我和你在旧照相馆整理底片。你刚把散落的底片装进纸袋，这个动作已经完成。请用你的第一人称接着写。';
  const kept='纸袋口折了两折，我把它放到桌角压好，免得叫风吹散。';
  const bad='桌上还剩几片没归拢的，我一片片对着窗光瞧，瞧不清的便递到用户手边，请用户替我认一认。';
  expect(filterClosedCollectionContinuation(user,[],kept+bad)).toBe(kept);
@@ -23,7 +23,7 @@ it('preserves the closed state in the frozen H26 first turn without forbidding a
 });
 
 it('removes an unbound remaining-work promise while preserving the actual voice continuation',()=>{
- const history=[{role:'user',content:'来写一段虚构日常：你是苏墨儿，我们在书房整理卡片。你刚把散落的卡片全部装进盒子，这个动作已经完成，请接着写。'}];
+ const history=[{role:'user',content:'来写一段虚构日常：你是语音陪伴助手，我们在书房整理卡片。你刚把散落的卡片全部装进盒子，这个动作已经完成，请接着写。'}];
  // The recognizer actually returned 乌霸 rather than 我把 in voice matrix 12.
  const user='乌霸盒子放上架子，给你留出桌边的位置，接着往下写。';
  const kept='（我把架子上的盒子又往里推了推，让出桌边，回身站到用户身侧。）桌边空出来了，用户坐这儿吧。';

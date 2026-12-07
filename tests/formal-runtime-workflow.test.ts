@@ -13,7 +13,7 @@ describe("formal runtime workflow", () => {
     expect(source).toContain("health.instanceToken");
     expect(source).toContain("health.instance.pid");
     expect(source).toContain("health.instance.dataIdentity");
-    expect(source).toContain("苏墨儿.exe");
+    expect(source).toContain("语音陪伴助手.exe");
     expect(source).toContain("electron.exe");
     expect(source).toContain("health.instance.mode");
     expect(source).toContain("?instance=");

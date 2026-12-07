@@ -169,7 +169,7 @@ class LocalBackend {
     }
     if (generation != _generation) throw StateError('本机服务启动已取消');
     if (incompatibleInstance) {
-      throw StateError('旧版苏墨儿服务仍在运行，请先退出旧版，再重新打开当前版本');
+      throw StateError('旧版语音陪伴助手服务仍在运行，请先退出旧版，再重新打开当前版本');
     }
     final configured = Platform.environment['SUMOER_FLUTTER_BACKEND_ROOT'];
     final root =

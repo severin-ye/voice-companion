@@ -74,7 +74,7 @@ with sync_playwright() as playwright:
     assert desktop.get_by_text("原始交接文件不会被改动").is_visible()
     desktop.get_by_role("button", name="取消").click()
     desktop.get_by_role("button", name="记忆").click()
-    desktop.get_by_role("heading", name="墨儿记住的事情").wait_for()
+    desktop.get_by_role("heading", name="助手记住的事情").wait_for()
     assert desktop.get_by_role("button", name="导入记忆").is_visible()
     desktop.get_by_role("button", name="导入记忆").click()
     desktop.get_by_placeholder("例如：以后一直叫我用户。我睡前更喜欢安静陪伴，不要主动找新话题。").wait_for()

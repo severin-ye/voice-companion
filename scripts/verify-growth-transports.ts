@@ -34,7 +34,7 @@ const root=mkdtempSync(join(tmpdir(),'sumoer-growth-transports-'));
 const data=join(root,'data'),database=join(data,'conversations.db');
 mkdirSync(join(root,'config','persona'),{recursive:true});mkdirSync(data,{recursive:true});
 mkdirSync(join(root,'config','memory'),{recursive:true});writeFileSync(join(root,'config','memory','initial-memory.txt'),'');
-const persona='你是苏墨儿，性情温和，愿意坦诚表达自己的看法。回答简短，一两句话。';
+const persona='你是语音陪伴助手，性情温和，愿意坦诚表达自己的看法。回答简短，一两句话。';
 writeFileSync(join(root,'config','persona','sumoer.md'),persona);
 Object.assign(env,{SUMOER_APP_ROOT:root,SUMOER_DATA_DIR:data,SUMOER_ENV_PATH:join(root,'empty.env'),
  SUMOER_RUNTIME_MODE:'server',SUMOER_LISTEN_HOST:'127.0.0.1',SUMOER_LAN_ENABLED:'0',SUMOER_PORT:'0',
@@ -53,7 +53,7 @@ async function start(){
  const health=await request('/api/health');assert.equal(health.ok,true);return health;
 }
 async function stop(){if(child&&child.exitCode===null){const done=once(child,'exit');child.kill();await done;}child=undefined;}
-const question='墨儿，你自己目前最喜欢什么颜色的墨水？请只回答颜色和一句原因。';
+const question='助手，你自己目前最喜欢什么颜色的墨水？请只回答颜色和一句原因。';
 try{
  const store=new ConversationStore(database),growth=new CompanionGrowth(store,()=>persona,env);
  try{

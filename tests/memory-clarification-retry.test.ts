@@ -15,7 +15,7 @@ it('repairs its own unsupported commitment once after the user supplies precise 
     if (input.system.includes('做梦')) {
       if (!input.user.includes(exact)) return { provider: 'deepseek', text: '[]' };
       extraction++;
-      return { provider: 'deepseek', text: JSON.stringify([{ kind: 'preference', memory: extraction === 1 ? '苏墨儿已经承诺讲历史先报年份。' : '用户要求以后讲历史先报起止年份和持续年数。', evidence: [exact], confidence: 'high' }]) };
+      return { provider: 'deepseek', text: JSON.stringify([{ kind: 'preference', memory: extraction === 1 ? '语音陪伴助手已经承诺讲历史先报年份。' : '用户要求以后讲历史先报起止年份和持续年数。', evidence: [exact], confidence: 'high' }]) };
     }
     throw Error('unexpected model phase');
   });

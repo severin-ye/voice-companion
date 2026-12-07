@@ -65,7 +65,7 @@ try {
     Get-ChildItem 'client/build/windows/x64/runner/Release' | Copy-Item -Destination $app -Recurse -Force
     & node scripts/stage-flutter-backend.mjs (Join-Path $app 'backend') --resume; Assert-NativeExit 'Backend staging'
     & node scripts/write-flutter-agent-launcher.mjs $app; Assert-NativeExit 'Installed Agent entry staging'
-    $zip=Join-Path $out "苏墨儿 $version Windows 便携版.zip"
+    $zip=Join-Path $out "语音陪伴助手 $version Windows 便携版.zip"
     # One owned candidate archive; do not recurse through any user data.
     if(Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -75,6 +75,6 @@ try {
     if(!$nsis) { throw 'Existing NSIS compiler not found; portable candidate remains available.' }
     & $nsis.FullName /INPUTCHARSET UTF8 "/DPRODUCT_VERSION=$version" "/DAPP_SOURCE=$app" "/DOUTPUT_DIR=$out" scripts/flutter-installer.nsi; Assert-NativeExit 'Windows installer'
   }
-  if($Platform -in @('Android','All')) { Copy-Item -LiteralPath 'client/build/app/outputs/flutter-apk/app-release.apk' -Destination (Join-Path $out "苏墨儿 $version Android.apk") }
+  if($Platform -in @('Android','All')) { Copy-Item -LiteralPath 'client/build/app/outputs/flutter-apk/app-release.apk' -Destination (Join-Path $out "语音陪伴助手 $version Android.apk") }
   Get-ChildItem -LiteralPath $out -File | Where-Object Name -ne 'artifact-hashes.json' | Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash | ConvertTo-Json | Set-Content (Join-Path $out 'artifact-hashes.json') -Encoding utf8
 } finally { Pop-Location }

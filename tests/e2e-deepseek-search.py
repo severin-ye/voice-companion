@@ -34,7 +34,7 @@ with sync_playwright() as playwright:
     page.screenshot(path=str(evidence_dir / "deepseek-settings.png"), full_page=True)
     page.get_by_role("button", name="通话", exact=True).click()
     query = "请搜索 DeepSeek 官方 2026 年 10 月 17 日公告，告诉我 4.1 Flash 的 API 模型名。"
-    page.get_by_placeholder("也可以先打字告诉墨儿……").fill(query)
+    page.get_by_placeholder("也可以先打字告诉助手……").fill(query)
     with page.expect_response(lambda response: response.url.endswith("/api/chat/stream") and response.request.method == "POST", timeout=90000) as pending:
         page.get_by_role("button", name="发送", exact=True).click()
     response = pending.value

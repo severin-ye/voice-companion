@@ -51,7 +51,7 @@ it('完整会话抽取遗漏明确保存请求时补抽一次，普通知识问�
 });
 it('一轮多个明确保存点不能用第一点的证据覆盖全部，仍只补抽一次',async()=>{
  const t=fixture();const quote='请记住我喜欢红茶；也请记住以后称呼我为小林。';let extracts=0;
- t.complete.mockImplementation(async(input:any)=>({provider:'deepseek',text:input.system.startsWith('你是记忆候选')?JSON.stringify({allow:true,reason:'有逐字证据'}):input.system.startsWith('你是苏墨儿内部')?JSON.stringify({action:'keep_both',title:'称呼偏好',content:'用户希望以后称呼为小林。',reason:'独立主题'}):JSON.stringify(++extracts===1?[{kind:'preference',memory:'用户喜欢红茶。',evidence:['我喜欢红茶'],confidence:'high'}]:[{kind:'preference',memory:'用户喜欢红茶。',evidence:['我喜欢红茶'],confidence:'high'},{kind:'preference',memory:'用户希望以后称呼为小林。',evidence:['以后称呼我为小林'],confidence:'high'}])}));
+ t.complete.mockImplementation(async(input:any)=>({provider:'deepseek',text:input.system.startsWith('你是记忆候选')?JSON.stringify({allow:true,reason:'有逐字证据'}):input.system.startsWith('你是语音陪伴助手内部')?JSON.stringify({action:'keep_both',title:'称呼偏好',content:'用户希望以后称呼为小林。',reason:'独立主题'}):JSON.stringify(++extracts===1?[{kind:'preference',memory:'用户喜欢红茶。',evidence:['我喜欢红茶'],confidence:'high'}]:[{kind:'preference',memory:'用户喜欢红茶。',evidence:['我喜欢红茶'],confidence:'high'},{kind:'preference',memory:'用户希望以后称呼为小林。',evidence:['以后称呼我为小林'],confidence:'high'}])}));
  const result=await t.service.dreamSessionReceipt('synthetic',[user(quote,704)]);
  expect(extracts).toBe(2);expect(result.written).toBe(2);expect(Object.values(readLedger(t.store).records).some(r=>r.memory.includes('小林'))).toBe(true);
 });
@@ -59,7 +59,7 @@ it('部分确认不能把旧复合卡的未核实年龄连带升级为direct',as
  const t=fixture();const original='## 旧资料\n\n用户是海城人，今年二十四岁。';
  t.cards.set('old',{id:'old',memory:original,metadata:{kind:'fact'}});await t.service.upgradeLegacyMemoryRecords();
  const quote='我是海城人。';
- t.complete.mockImplementation(async(input:any)=>({provider:'deepseek',text:input.system.startsWith('你是记忆候选')?JSON.stringify({allow:true,reason:'仅籍贯有来源，其余没有确认',evidence:[quote]}):input.system.startsWith('你是苏墨儿内部')?JSON.stringify({action:'keep_both',title:'籍贯',content:'用户是海城人。',reason:'独立核实部分'}):JSON.stringify([{kind:'fact',memory:'用户是海城人。',evidence:[quote],confidence:'high'}])}));
+ t.complete.mockImplementation(async(input:any)=>({provider:'deepseek',text:input.system.startsWith('你是记忆候选')?JSON.stringify({allow:true,reason:'仅籍贯有来源，其余没有确认',evidence:[quote]}):input.system.startsWith('你是语音陪伴助手内部')?JSON.stringify({action:'keep_both',title:'籍贯',content:'用户是海城人。',reason:'独立核实部分'}):JSON.stringify([{kind:'fact',memory:'用户是海城人。',evidence:[quote],confidence:'high'}])}));
  expect((await t.service.rememberTurn(quote,'收到。',[user(quote,705)])).written).toBe(1);
  const ledger=readLedger(t.store);expect(ledger.records.old.evidenceStatus).toBe('legacy');expect(ledger.records.old.memory).toBe(original);
  expect(Object.values(ledger.records).some(r=>r.id!=='old'&&r.evidenceStatus==='direct'&&r.memory.includes('海城'))).toBe(true);

@@ -286,14 +286,14 @@ export function sourceFidelityProblem(card:OrganizedMemoryCard,metadata:Record<s
  if(metadata.world==='fictional'&&/(?:改成|改为|设定为).{0,12}[〇零一二两三四五六七八九十\d]+岁/u.test(required)&&!/(?:以后|将来|考虑|想要|打算|如果)/u.test(required)&&/(?:要求|请求|希望).{0,24}(?:改成|改为|设定为)/u.test(text))return '明确角色属性修订应记录修订后的当前设定，不能仅保存修改请求';
  if(metadata.world==='fictional'&&!/(?:故事里|小说里|假如|假设|我的角色)/u.test(corpus)&&/(?:用户|用户)(?:自己)?(?:也会|会|打算|计划|准备).{0,20}(?:练|健身|学习|考试|工作)/u.test(text)&&/我(?:也|自己)?(?:会|要|打算|计划|准备|练)/u.test(corpus))return '用户自述现实计划不能与角色活动合成一个虚构命题，必须分开主体和范围';
  if((metadata.world||'real')==='real'){
-  if(/(?:苏墨儿|墨儿|莫儿|沫儿|助手|角色).{0,28}(?:自己学着练|练臀|练腿|练腹|练肩)/u.test(text)&&!/(?:提醒|说明|讲解|告诉|解释)/u.test(text))return '角色身体活动必须保留虚构范围，不能写成现实计划或事实';
-  if(metadata.subject==='user'&&/(?:生日|出生|年龄)/u.test(text)&&/(?:她|他|你的|角色|助手|墨儿|莫儿|沫儿).{0,24}(?:生日|出生|年龄)/u.test(corpus)&&!/(?:我的生日|我出生|我生于|我.{0,8}岁)/u.test(corpus))return '生日主体属于他人或角色，不能保存成用户的生日';
-  if(/(?:苏墨儿|墨儿|莫儿|沫儿|助手|角色).{0,32}(?:侍寝|睡裙|穿衣|穿.{0,12}(?:裙|衣)|陪练|喂食|进食|吃甜食)/u.test(text))return '角色身体活动必须保留虚构范围，不能写成现实计划或事实';
+  if(/(?:语音陪伴助手|助手|角色).{0,28}(?:自己学着练|练臀|练腿|练腹|练肩)/u.test(text)&&!/(?:提醒|说明|讲解|告诉|解释)/u.test(text))return '角色身体活动必须保留虚构范围，不能写成现实计划或事实';
+  if(metadata.subject==='user'&&/(?:生日|出生|年龄)/u.test(text)&&/(?:她|他|你的|角色|助手).{0,24}(?:生日|出生|年龄)/u.test(corpus)&&!/(?:我的生日|我出生|我生于|我.{0,8}岁)/u.test(corpus))return '生日主体属于他人或角色，不能保存成用户的生日';
+  if(/(?:语音陪伴助手|助手|角色).{0,32}(?:侍寝|睡裙|穿衣|穿.{0,12}(?:裙|衣)|陪练|喂食|进食|吃甜食)/u.test(text))return '角色身体活动必须保留虚构范围，不能写成现实计划或事实';
   if(metadata.subject==='user'&&!/(?:我|本人|咱)/u.test(corpus)&&['stable_fact','current_concern'].includes(String(metadata.category))){
    for(let i=0;i<contextTurns.length;i++){
     const t=contextTurns[i];if(t.role!=='user'||!quotes.some(q=>t.content.includes(q))||!/(?:这样|那样|怎么全|怎么都|听到没)/u.test(t.content))continue;
     const previous=contextTurns.slice(Math.max(0,i-5),i).reverse().find(t=>t.role==='user');
-    if(previous&&/(?:你|墨儿|莫儿|沫儿|角色).{0,12}(?:喜欢|吃|生日|年龄|故乡|家乡|身世|来自|身体|穿)/u.test(previous.content)&&!/(?:我|本人|咱)/u.test(previous.content))return '原话指代对象是助手或角色，不能扩大成用户本人的稳定特征';
+    if(previous&&/(?:你|助手|角色).{0,12}(?:喜欢|吃|生日|年龄|故乡|家乡|身世|来自|身体|穿)/u.test(previous.content)&&!/(?:我|本人|咱)/u.test(previous.content))return '原话指代对象是助手或角色，不能扩大成用户本人的稳定特征';
    }
   }
  }
@@ -340,7 +340,7 @@ export function evidenceGuard(card: OrganizedMemoryCard, metadata:Record<string,
  const relation='(?:关心|信任|照顾|欺负|误会|讨厌|喜欢|帮助|想念)';
  const modifiers='(?:不|没|没有|很|非常|一直|并不)*';
  if(new RegExp('你'+modifiers+relation+'我','u').test(q)
-   &&new RegExp('用户'+modifiers+relation+'(?:助手|苏墨儿)','u').test(content)
+   &&new RegExp('用户'+modifiers+relation+'(?:助手|语音陪伴助手)','u').test(content)
    &&!new RegExp('我'+modifiers+relation+'你','u').test(q))return false;
  for (const negative of q.matchAll(/(?:不再|没有|从未|并不|不)(研究|学习|从事|住在|工作于|打算|计划|参加)([^。！？!?，,]{2,24})/gu)) {
   if (content.includes(negative[1]+negative[2]) && !content.includes(negative[0])) return false;

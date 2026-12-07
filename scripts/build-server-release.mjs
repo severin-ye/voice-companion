@@ -59,7 +59,7 @@ export async function buildServerRelease({ root = resolve(dirname(fileURLToPath(
     throw new Error('package-lock.json version must match package.json.version');
   }
   const output = join(root, 'release', `server-${version}`);
-  const archiveName = `sumoer-server-${version}.tar.gz`;
+  const archiveName = `voice-companion-server-${version}.tar.gz`;
   const archivePath = join(output, archiveName);
   const checksumPath = `${archivePath}.sha256`;
   const manifestPath = join(output, 'manifest.json');
@@ -67,9 +67,9 @@ export async function buildServerRelease({ root = resolve(dirname(fileURLToPath(
   for (const path of [archivePath, checksumPath, manifestPath]) {
     if (await lstat(path).then(() => true, () => false)) throw new Error(`Release already exists: ${path}`);
   }
-  const staging = await mkdtemp(join(tmpdir(), 'sumoer-server-release-'));
+  const staging = await mkdtemp(join(tmpdir(), 'voice-companion-server-release-'));
   try {
-    const manifest = { format: 1, product: 'sumoer-server', version, runtime: 'node24-linux', apiOnly: false, files: [] };
+    const manifest = { format: 1, product: 'voice-companion-server', version, runtime: 'node24-linux', apiOnly: false, files: [] };
     for (const name of files) {
       const data = await readFile(join(root, name));
       await mkdir(dirname(join(staging, name)), { recursive: true });

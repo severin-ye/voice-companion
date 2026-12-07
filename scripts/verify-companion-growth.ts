@@ -15,7 +15,7 @@ dotenv.config({path: resolvePrivateEnvPath(process.env), quiet:true});
 assert.ok(process.env.DEEPSEEK_API_KEY, '缺少 DeepSeek 模型配置');
 const dir = mkdtempSync(join(tmpdir(), 'sumoer-growth-check-'));
 const file = join(dir, 'conversations.db');
-const base = '你是苏墨儿，性情温和，愿意坦诚表达自己的看法。';
+const base = '你是语音陪伴助手，性情温和，愿意坦诚表达自己的看法。';
 let store = new ConversationStore(file);
 let service = new CompanionGrowth(store, ()=>base, process.env);
 try {
@@ -37,7 +37,7 @@ try {
   assert.ok(standing.some(line=>line.includes('琥珀')));
   const reply = await completeChat({
     requested:'deepseek',system:buildSystemContext({persona:base,standing:{personality:'',relationship:'',growth:standing},sleepMode:false}),
-    user:'墨儿，你自己目前最喜欢什么颜色的墨水？',env:process.env,webSearch:false,
+    user:'助手，你自己目前最喜欢什么颜色的墨水？',env:process.env,webSearch:false,
   });
   assert.match(reply.text,/琥珀/);
   console.log(JSON.stringify({first:old.content, changed:changed.content, supersedes:true, restart:true, answer:reply.text, provider:reply.provider}));

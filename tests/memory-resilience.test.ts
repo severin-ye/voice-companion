@@ -133,7 +133,7 @@ describe("long-term memory selection", () => {
       { id: "old", memory: "用户喜欢爵士乐", createdAt: "2026-08-01T00:00:00Z" },
       { id: "english", memory: "The user likes jazz.", createdAt: "2026-07-01T00:00:00Z" },
       { id: "time", memory: "用户询问当前时间。", createdAt: "2026-06-01T00:00:00Z" },
-      { id: "long", memory: `## 长期项目\n\n${"用户正在持续推进这个项目，并希望墨儿记住重要背景。".repeat(10)}`, createdAt: "2026-05-01T00:00:00Z" },
+      { id: "long", memory: `## 长期项目\n\n${"用户正在持续推进这个项目，并希望助手记住重要背景。".repeat(10)}`, createdAt: "2026-05-01T00:00:00Z" },
     ]);
     expect(result.find((item) => item.id === "new")?.issues).toContain("duplicate");
     expect(result.find((item) => item.id === "old")?.issues).toBeUndefined();

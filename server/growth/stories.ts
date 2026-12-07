@@ -36,7 +36,7 @@ export function readGrowthStories(db: DatabaseSync, requestedKind?: 'growth'|'me
     const steps = [];
     if (item.before) steps.push({title: revised ? '她以前的判断' : '原先保存的内容', detail: item.before.content, at: '', quotes: []});
     if (user.length) steps.push({title: '当时你说了什么', detail: user.map(q=>q.text).join('\n'), at:user[0].at, quotes:user});
-    if (assistant.length) steps.push({title:'墨儿当时的回应', detail:kind === 'growth' ? (saved[0]?.content || '这轮回应已保存，评估尚未形成新的判断。') : '保留了与来源相邻的回应，可展开对照。', at:assistant[0].at, quotes:assistant});
+    if (assistant.length) steps.push({title:'助手当时的回应', detail:kind === 'growth' ? (saved[0]?.content || '这轮回应已保存，评估尚未形成新的判断。') : '保留了与来源相邻的回应，可展开对照。', at:assistant[0].at, quotes:assistant});
     const limits: string[] = [];
     let linked = 0;
     if (kind === 'growth' && hasUsage) {

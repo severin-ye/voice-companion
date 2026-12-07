@@ -99,9 +99,9 @@ it('18.0.4 host-scoped clock default is stable and an override reaches the next 
 
 it('keeps the public main-system prompts stable in daily, sleep and on-demand branches',()=>{
  const cases: Array<[Parameters<typeof buildSystemContext>[0],string]> = [
-  [{persona:'原人设',sleepMode:false},'30810371211d70acb9face7c0a7ddb14903ce003272dba594432f6a8829a11c5'],
+  [{persona:'原人设',sleepMode:false},'c150c5f2466ebdd2408fc57004c213f7498817eb5ce5c65cb338ccab97be8a8f'],
   [{persona:'原人设',sleepMode:true,ownerPrompt:'测试独立配置',facts:['原话事实'],preferences:['测试偏好'],interactions:['测试计划'],standing:{personality:'测试人格',relationship:'测试关系'}},'a54ae0e9b87e136ee8b5359bf8bb03863dcf15132e4a77fa7c9a1d3289ea1bc0'],
-  [{persona:'原人设',sleepMode:false,memoryQueryMode:'on-demand'},'e4be18ee4a3d04b9aff9a1ae667534e6c885d1f163738cd529041f42052f2a33'],
+  [{persona:'原人设',sleepMode:false,memoryQueryMode:'on-demand'},'a124a8a7478511e522efa7de5097d889341063bcc31771822b5009097e786234'],
  ];
  for(const [input,hash] of cases){const system=buildSystemContext(input);expect(system).toContain(promptText('system.role-perspective'));expect(createHash('sha256').update(system.slice(promptText('system.role-perspective').length+1)).digest('hex')).toBe(hash);}
 });

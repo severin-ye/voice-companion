@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $isolatedRoot = Join-Path $env:TEMP "sumoer-isolated-release-$([guid]::NewGuid().ToString('N'))"
 $runtimePath = Join-Path $isolatedRoot "runtime.json"
-$shortcutPath = Join-Path $isolatedRoot "用户点击苏墨儿.lnk"
+$shortcutPath = Join-Path $isolatedRoot "用户点击语音陪伴助手.lnk"
 $sentinelSessionId = "SUMOER_ISOLATED_SENTINEL-$([guid]::NewGuid().ToString('N'))"
 $startedPids = [Collections.Generic.List[int]]::new()
 

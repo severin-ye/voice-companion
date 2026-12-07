@@ -444,7 +444,7 @@ app.get('/api/growth/activity', (request,response,next) => {
 app.get('/api/growth/standing', (_request, response) => {
   const view = growth.projection();
   response.setHeader('Cache-Control', 'no-store');
-  response.json({name:'墨儿的成长', stage:view.stage, fingerprint:view.fingerprint,
+  response.json({name:'助手的成长', stage:view.stage, fingerprint:view.fingerprint,
     judgments:view.judgments, stances:view.stances});
 });
 
@@ -807,7 +807,7 @@ export const backendListening = new Promise<import('node:net').AddressInfo>((res
   access.bindPort(address.port);
   server.removeListener('error', reject);
   resolve(address);
-  console.log(`苏墨儿核心服务：http://127.0.0.1:${address.port}`);
+  console.log(`语音陪伴助手核心服务：http://127.0.0.1:${address.port}`);
   if (process.env.SUMOER_RUNTIME_MODE === "development") {
     console.log(`开发页面配对链接：http://127.0.0.1:5173/#access=${encodeURIComponent(accessToken)}`);
   }

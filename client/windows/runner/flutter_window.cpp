@@ -75,7 +75,7 @@ bool FlutterWindow::OnCreate() {
   tray_.cbSize = sizeof(tray_); tray_.hWnd = GetHandle(); tray_.uID = 1;
   tray_.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP; tray_.uCallbackMessage = WM_APP + 1;
   tray_.hIcon = LoadIcon(GetModuleHandle(nullptr), MAKEINTRESOURCE(101));
-  wcscpy_s(tray_.szTip, L"苏墨儿仍在后台陪伴");
+  wcscpy_s(tray_.szTip, L"语音陪伴助手仍在后台陪伴");
   Shell_NotifyIconW(NIM_ADD, &tray_);
   SetChildContent(flutter_controller_->view()->GetNativeWindow(), !background_);
 
@@ -117,7 +117,7 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
     if (lparam == WM_LBUTTONUP || lparam == WM_LBUTTONDBLCLK) { ShowWindow(hwnd, SW_RESTORE); SetForegroundWindow(hwnd); }
     if (lparam == WM_RBUTTONUP) {
       POINT point; GetCursorPos(&point); SetForegroundWindow(hwnd);
-      HMENU menu = CreatePopupMenu(); AppendMenuW(menu, MF_STRING, 1, L"打开苏墨儿"); AppendMenuW(menu, MF_STRING, 2, L"结束通话并退出");
+      HMENU menu = CreatePopupMenu(); AppendMenuW(menu, MF_STRING, 1, L"打开语音陪伴助手"); AppendMenuW(menu, MF_STRING, 2, L"结束通话并退出");
       const UINT selected = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, point.x, point.y, 0, hwnd, nullptr); DestroyMenu(menu);
       if (selected == 1) { ShowWindow(hwnd, SW_RESTORE); SetForegroundWindow(hwnd); }
       if (selected == 2 && !quitting_ && lifecycle_) { quitting_ = true; lifecycle_->InvokeMethod("requestExit", nullptr); }

@@ -1,6 +1,6 @@
 services:
   server:
-    image: sumoer-server:${SUMOER_IMAGE_TAG:?Set SUMOER_IMAGE_TAG to the tested release version}
+    image: voice-companion-server:${SUMOER_IMAGE_TAG:?Set SUMOER_IMAGE_TAG to the tested release version}
     build:
       context: ..
       dockerfile: deploy/Dockerfile

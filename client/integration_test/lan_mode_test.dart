@@ -46,7 +46,7 @@ void main() {
         }
         expect(model.hosting, isTrue, reason: model.error);
         await tester.pumpAndSettle();
-        expect(find.text('把墨儿带到枕边'), findsOneWidget);
+        expect(find.text('把助手带到枕边'), findsOneWidget);
         expect(find.text('复制手机连接凭证'), findsOneWidget);
         expect(model.api, same(api));
         final entry = (model.lanHost['credentials'] as List).first as Map;

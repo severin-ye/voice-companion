@@ -1,10 +1,10 @@
 {
-  "name": "sumoer-companion",
-  "version": "19.2.1",
+  "name": "voice-companion",
+  "version": "19.2.2",
   "private": true,
   "type": "module",
-  "description": "苏墨儿 - 可自定义人设和记忆的语音陪伴应用",
-  "author": "Sumoer Project",
+  "description": "语音陪伴助手 - 可自定义人设和记忆的语音陪伴应用",
+  "author": "Voice Companion Project",
   "scripts": {
     "flutter:version": "node scripts/sync-flutter-version.mjs",
     "start:server": "node scripts/start-server.mjs",

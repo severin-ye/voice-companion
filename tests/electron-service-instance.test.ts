@@ -54,8 +54,8 @@ describe("Electron service instance identity", () => {
     expect(source).toContain("Tray");
     expect(source).toContain("Menu.buildFromTemplate");
     expect(source).toContain("wireTrayLifecycle");
-    expect(source).toContain("打开苏墨儿");
-    expect(source).toContain("退出苏墨儿");
+    expect(source).toContain("打开语音陪伴助手");
+    expect(source).toContain("退出语音陪伴助手");
     expect(source).not.toContain('app.on("window-all-closed", () => {\n  if (process.platform !== "darwin") app.quit();');
   });
 });

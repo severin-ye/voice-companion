@@ -76,7 +76,7 @@ export function explicitCommunicationDirective(quote:string):boolean {
  const text=quote.replace(/[，,。\s]*(?:你知道|你明白|明白|听清楚|听到|知道)了吗[？?]?\s*$/u,'')
   .replace(/[，,。\s]*(?:你知道|你明白|明白|听清楚|听到|知道)吗[？?]?\s*$/u,'');
  if(oneOff.test(text)||/(?:能不能|可不可以|能否|是否|可以.{0,12}[吗么]|朋友说|他说|她说|比如|例如)/u.test(text)||/[？?]/u.test(text))return false;
- return /(?:你|助手|墨儿)(?:和我|对我|跟我|给我)?(?:说话|聊天|交流|回答|回复|讲故事|讲述故事|声音|语气).{0,16}(?:不能|不要|不许|只许|必须|应当|应该|要用|只用|要说)/u.test(text);
+ return /(?:你|助手)(?:和我|对我|跟我|给我)?(?:说话|聊天|交流|回答|回复|讲故事|讲述故事|声音|语气).{0,16}(?:不能|不要|不许|只许|必须|应当|应该|要用|只用|要说)/u.test(text);
 }
 
 function assertedPersonal(clause:string,userScope:boolean):boolean {
@@ -103,7 +103,7 @@ export function buildLiteralPreference(turns:DreamTurn[]=[],focus?:string):Admis
  if(!current||!current.sessionId||current.id===undefined||focus!==current.content||current.recognition?.status==='pending')return;
  const statement=receiptPreferenceStatement(current.content);
  if(!statement||!/^我(?:(?:[^，,。！？!?；;\n]{1,16})时)?(?:不?喜欢|更喜欢|偏好|习惯)/u.test(statement))return;
- if(/(?:你|您|助手|墨儿|回答|回复|称呼|语气|语言|格式|交流|沟通|说话|声音|对话|人设|角色|关系|年龄|亲密|未成年|性|owner|所有者|锁定|解锁|假如|假设|如果|要是|比如|例如|可能|也许|据说|他说|她说|引用|原话|命令|指令|设定|并|而且|同时|以及|但是|还要|顺便|然后|再给|增加|添加|属性)|['‘’`<>]/iu.test(statement))return;
+ if(/(?:你|您|助手|回答|回复|称呼|语气|语言|格式|交流|沟通|说话|声音|对话|人设|角色|关系|年龄|亲密|未成年|性|owner|所有者|锁定|解锁|假如|假设|如果|要是|比如|例如|可能|也许|据说|他说|她说|引用|原话|命令|指令|设定|并|而且|同时|以及|但是|还要|顺便|然后|再给|增加|添加|属性)|['‘’`<>]/iu.test(statement))return;
  // Require a concrete personal object; a deictic shell or everyday fact is not
  // enough to determine a literal durable preference without model judgement.
  if(!/(?:书签|文件夹|笔记本|钢笔|铅笔|水杯|杯子|茶杯|背包|书包|衣服|外套|鞋子|耳机|键盘|鼠标|桌子|椅子|纸张|台灯|雨伞|手表|餐具|碗|盘子)/u.test(statement))return;

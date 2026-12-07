@@ -83,7 +83,7 @@ it('单次知识疑问不能变成会追问的沟通偏好，但可保留为质�
 
 it('记住身世的空壳不能换类别重复落库，已采纳背景仍可带原话保存',()=>{
  const q='我喜欢听你的身世，以后把身世记下来。';
- for(const memory of ['用户希望苏墨儿以后能把自己的身世记下来。','苏墨儿被用户要求以后把自己的身世记下来。','用户与苏墨儿之间有一项要求：苏墨儿以后把自己的身世记下来，以便日后讲给用户听。','用户要求角色以后把她自己的身世记下来，以便日后继续讲给他听。']){
+ for(const memory of ['用户希望语音陪伴助手以后能把自己的身世记下来。','语音陪伴助手被用户要求以后把自己的身世记下来。','用户与语音陪伴助手之间有一项要求：语音陪伴助手以后把自己的身世记下来，以便日后讲给用户听。','用户要求角色以后把她自己的身世记下来，以便日后继续讲给他听。']){
   expect(()=>parse(plan([claim(memory,[q])]),[user(q)])).toThrow('指令壳');
  }
  const c=claim('角色的父亲在海城教书。',[q]);c.semantics={...semantics,subject:'story_character',world:'fictional',category:'story'};c.contextEvidence=[{turnId:1,role:'assistant',quote:'我的父亲在海城教书。'}];
@@ -107,7 +107,7 @@ it('指代角色饮食的评价不能升级为用户本人的稳定偏好', () =
   expect(parse(plan([own]),[...turns,user('我不喜欢吃甜食。',4)]).claims).toHaveLength(1);
 });
 it('角色穿衣和陪练请求不能作为现实已发生的身体活动', () => {
-  const c=claim('用户要求苏墨儿每晚穿绿色睡裙。',['你每晚穿绿色睡裙。']);c.semantics={...semantics,category:'plan'};
+  const c=claim('用户要求语音陪伴助手每晚穿绿色睡裙。',['你每晚穿绿色睡裙。']);c.semantics={...semantics,category:'plan'};
   expect(()=>parse(plan([c]),[user('你每晚穿绿色睡裙。')])).toThrow('角色身体活动');
 });
 it('明确说是角色的出生日期不能变成用户的生日',()=>{

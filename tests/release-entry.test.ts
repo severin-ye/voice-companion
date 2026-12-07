@@ -100,8 +100,8 @@ describe("Flutter release entry and retained legacy manifest guards", () => {
     const root = mkdtempSync(join(tmpdir(), "sumoer-release-artifact-test-"));
     try {
       mkdirSync(join(root, "release"));
-      const installer = join(root, "release", "苏墨儿 Setup 1.2.3.exe");
-      const portable = join(root, "release", "苏墨儿 1.2.3.exe");
+      const installer = join(root, "release", "语音陪伴助手 Setup 1.2.3.exe");
+      const portable = join(root, "release", "语音陪伴助手 1.2.3.exe");
       writeFileSync(installer, "installer", "utf8");
       writeFileSync(portable, "portable", "utf8");
       writeFileSync(join(root, "CHANGELOG.md"), "## 1.2.3\n", "utf8");
@@ -110,8 +110,8 @@ describe("Flutter release entry and retained legacy manifest guards", () => {
         packageJson: {
           version: "1.2.3",
           build: {
-            nsis: { artifactName: "苏墨儿 Setup ${version}.${ext}" },
-            portable: { artifactName: "苏墨儿 ${version}.${ext}" },
+            nsis: { artifactName: "语音陪伴助手 Setup ${version}.${ext}" },
+            portable: { artifactName: "语音陪伴助手 ${version}.${ext}" },
           },
         },
         before: { status: "absent", capturedAt: "a" },
@@ -119,8 +119,8 @@ describe("Flutter release entry and retained legacy manifest guards", () => {
         git: { commit: "abc", dirty: false },
       });
       expect((manifest.artifacts as Array<{ path: string }>).map((artifact) => artifact.path)).toEqual([
-        "release/苏墨儿 Setup 1.2.3.exe",
-        "release/苏墨儿 1.2.3.exe",
+        "release/语音陪伴助手 Setup 1.2.3.exe",
+        "release/语音陪伴助手 1.2.3.exe",
       ]);
     } finally { rmSync(root, { recursive: true, force: true }); }
   });

@@ -33,7 +33,7 @@ describe("分层记忆", () => {
 
     expect(standing.personality).not.toContain("更温柔");
     expect(system).toContain("# 常驻人格记忆（每轮必读，不依赖检索）");
-    expect(system).not.toContain("用户明确希望苏墨儿：请你以后更温柔地回答我");
+    expect(system).not.toContain("用户明确希望语音陪伴助手：请你以后更温柔地回答我");
     expect(system).toContain("# 常驻关系画像（每轮必读，不依赖检索）");
     expect(system).toContain("# 本轮相关交互记忆（约定、承诺、共同计划；与事实分开）");
     expect(store.setState).not.toHaveBeenCalled();

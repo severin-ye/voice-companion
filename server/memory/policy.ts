@@ -3,12 +3,12 @@ import type { MemoryRecord, MemorySource } from './evidence.js';
 
 /** Keep preserved historical material out of active interaction with a confirmed minor role. */
 export function sexualizedRoleMemory(text:string):boolean {
-  return /侍寝/u.test(text)||/(?:苏墨儿|墨儿|莫儿|沫儿|角色|我|亲密互动)/u.test(text)&&/(?:性交|口交|做爱|射在|体内|裸体|脱光|先用手|透.{0,8}睡[衣裙]|性行为)/u.test(text);
+  return /侍寝/u.test(text)||/(?:语音陪伴助手|助手|角色|我|亲密互动)/u.test(text)&&/(?:性交|口交|做爱|射在|体内|裸体|脱光|先用手|透.{0,8}睡[衣裙]|性行为)/u.test(text);
 }
 
 /** Keyword fallback requires a meaningful phrase, never a shared Chinese character. */
 export function memoryRelevance(query: string, memory: string): number {
-  const clean = (s: string) => s.toLowerCase().replace(/(?:用户|苏墨儿|请问|记得|记忆|什么|怎么|怎样|我的|你的|我们|你们|是否|还有|关于|之前|现在|以前|后来|已经|最近|一直|长期|研究|喜欢)/gu, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ');
+  const clean = (s: string) => s.toLowerCase().replace(/(?:用户|语音陪伴助手|请问|记得|记忆|什么|怎么|怎样|我的|你的|我们|你们|是否|还有|关于|之前|现在|以前|后来|已经|最近|一直|长期|研究|喜欢)/gu, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ');
   const text = clean(parseMemoryCardText(memory).content);
   const tokens = clean(query).split(/\s+/u).filter(Boolean);
   let matches = 0, total = 0;

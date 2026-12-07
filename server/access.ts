@@ -97,7 +97,7 @@ export function installAccess(app: Express, defaultPolicy: ReturnType<typeof cre
     const valid = (grant: Grant | undefined) => Boolean(grant && grant.expires > Date.now() && grant.scope === scope && policy.matches(grant.credential));
     if (request.path === '/api/usage/open' && request.method === 'POST') {
       const credential = policy.credential(request);
-      if (!credential) { response.status(401).json({ error: '请先连接苏墨儿' }); return; }
+      if (!credential) { response.status(401).json({ error: '请先连接语音陪伴助手' }); return; }
       prune(tickets, 256); const ticket = random(), expires = Date.now() + 60_000;
       tickets.set(ticket, { credential, scope, expires });
       response.setHeader('Cache-Control', 'no-store'); response.json({ ticket, expiresAt: new Date(expires).toISOString() }); return;
@@ -115,7 +115,7 @@ export function installAccess(app: Express, defaultPolicy: ReturnType<typeof cre
     const usageAuthorized = request.method === 'GET' && request.path.startsWith('/api/usage/') && valid(sessions.get(usageCookie || ''));
     if (request.path === "/api/access" && request.method === "POST") {
       if (typeof request.body?.token !== "string" || !policy.matches(request.body.token)) {
-        response.status(401).json({ error: "配对链接已失效，请使用当前苏墨儿服务的配对链接重新打开" }); return;
+        response.status(401).json({ error: "配对链接已失效，请使用当前语音陪伴助手服务的配对链接重新打开" }); return;
       }
       const secure = request.secure || policy.requiresSecureCookie(request);
       response.cookie(policy.cookieName, request.body.token, { httpOnly: true, sameSite: "strict", secure, path: "/",
@@ -124,7 +124,7 @@ export function installAccess(app: Express, defaultPolicy: ReturnType<typeof cre
       response.json({ ok: true }); return;
     }
     if (request.path.toLowerCase().startsWith("/api/") && !policy.authorized(request) && !usageAuthorized) {
-      response.status(401).json({ error: "请使用当前苏墨儿实例的配对链接打开页面" }); return;
+      response.status(401).json({ error: "请使用当前语音陪伴助手实例的配对链接打开页面" }); return;
     }
     next();
   });

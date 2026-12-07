@@ -33,7 +33,7 @@ function parseArgs(args, environment = process.env) {
   if (!path.isAbsolute(options.userDataRoot)) fail('INVALID_ARGUMENT', '数据目录必须是绝对路径');
   options.userDataRoot = path.resolve(options.userDataRoot);
   options.executable = path.resolve(options.executable || path.join(__dirname, '..', '..', 'sumoer.exe'));
-  if (path.basename(options.executable).toLowerCase() !== 'sumoer.exe') fail('INVALID_EXECUTABLE', '入口仅控制指定安装中的苏墨儿');
+  if (path.basename(options.executable).toLowerCase() !== 'sumoer.exe') fail('INVALID_EXECUTABLE', '入口仅控制指定安装中的语音陪伴助手');
   if (options.command === 'navigate' && !['call', 'memory', 'history', 'settings'].includes(options.view)) fail('INVALID_ARGUMENT', '页面须为call、memory、history或settings');
   if (options.expectedVersion && !/^\d+\.\d+\.\d+$/.test(options.expectedVersion)) fail('INVALID_ARGUMENT', '版本须为X.Y.Z');
   return options;

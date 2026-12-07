@@ -90,7 +90,7 @@ String memoryScope(MemoryCard card) {
   final r = memoryRecord(card);
   const subjects = {
     'user': '本人',
-    'assistant': '苏墨儿',
+    'assistant': '语音陪伴助手',
     'other': '他人',
     'relationship': '双方关系',
     'story_character': '故事角色',

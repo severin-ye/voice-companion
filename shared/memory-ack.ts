@@ -2,7 +2,7 @@ import type { MemoryWriteReceipt } from "./memory-write.js";
 import {memoryConversationFeedback,pendingMemoryConversationFeedback} from './memory-write.js';
 /** Existing foreground receipt wait ceiling, shared by preparation and acknowledgement. */
 export const MEMORY_RECEIPT_WAIT_MS = 8_000;
-const completion = /(?:(?:我|我|苏墨儿)[^<>，,：:。！？!?；;\n]{0,24}?(?:已经|已|记住了|记下了|保存了|存好了)|(?:已经|已)(?:经)?(?:帮(?:你|用户))?)(?:[^<>，,：:。！？!?；;\n]{0,24}?(?:记住|记下|保存|存进|存入|写入|记好|存好))[^<>。！？!?；;\n]*|(?:我|我)?(?:记住|记下|保存|存好|记好)(?:了|好了)[^<>。！？!?；;\n]*/gu;
+const completion = /(?:(?:我|我|语音陪伴助手)[^<>，,：:。！？!?；;\n]{0,24}?(?:已经|已|记住了|记下了|保存了|存好了)|(?:已经|已)(?:经)?(?:帮(?:你|用户))?)(?:[^<>，,：:。！？!?；;\n]{0,24}?(?:记住|记下|保存|存进|存入|写入|记好|存好))[^<>。！？!?；;\n]*|(?:我|我)?(?:记住|记下|保存|存好|记好)(?:了|好了)[^<>。！？!?；;\n]*/gu;
 function claimsCompletion(sentence: string): boolean {
  const plain = sentence.replace(/<(action|voice)>[\s\S]*?(?:<\/\1>|$)/gu, "").replace(/[“「『‘"][^”」』’"]*(?:[”」』’"]|$)/gu, "");
  // Negation, conditions and past-time cues qualify their own clause, not later assertions.

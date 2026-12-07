@@ -63,7 +63,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   const bool background = sumoer::IsBackgroundLaunch(arguments);
   const auto instance_name = InstanceName();
   if (instance_name.empty()) {
-    if (!background) MessageBoxW(nullptr, L"无法确认正式数据目录，已停止启动以保护原有内容。", L"苏墨儿", MB_OK | MB_ICONERROR);
+    if (!background) MessageBoxW(nullptr, L"无法确认正式数据目录，已停止启动以保护原有内容。", L"语音陪伴助手", MB_OK | MB_ICONERROR);
     return EXIT_FAILURE;
   }
   InstanceLock lock{CreateMutexW(nullptr, TRUE, (L"Local\\" + instance_name).c_str())};
@@ -92,7 +92,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project, background);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 860);
-  if (!window.Create(L"苏墨儿", origin, size)) {
+  if (!window.Create(L"语音陪伴助手", origin, size)) {
     return EXIT_FAILURE;
   }
   SetPropW(window.GetHandle(), instance_name.c_str(), reinterpret_cast<HANDLE>(1));

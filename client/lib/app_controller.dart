@@ -2944,10 +2944,10 @@ class AppController extends ChangeNotifier {
         'search_complete': '搜索结束',
         'generate': '正在想',
         'tts': '准备开口',
-        'playback': '墨儿正在说',
-        'thinking': '墨儿正在想',
-        'speaking': '墨儿正在说',
-        'listening': '墨儿正在听',
+        'playback': '助手正在说',
+        'thinking': '助手正在想',
+        'speaking': '助手正在说',
+        'listening': '助手正在听',
       }[value] ??
       '';
   Future<void> shutdown() async {

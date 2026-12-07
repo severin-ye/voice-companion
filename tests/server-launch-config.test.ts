@@ -9,7 +9,7 @@ import { loadServerConfig, acquireServerLease } from '../scripts/server-config.m
 const roots: string[] = [];
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, {recursive:true, force:true}); });
 function fixture(extra = '') {
-  const root = mkdtempSync(join(tmpdir(), 'sumoer-server-config-')); roots.push(root);
+  const root = mkdtempSync(join(tmpdir(), 'voice-companion-server-config-')); roots.push(root);
   const envPath = join(root, 'private.env');
   writeFileSync(envPath, `SUMOER_ACCESS_TOKEN=${'s'.repeat(48)}\nSUMOER_TRUSTED_ORIGINS=https://voice.example.test\n${extra}`);
   return { root, envPath, env: { SUMOER_ENV_PATH: envPath, SUMOER_DATA_DIR: join(root, 'data') } };

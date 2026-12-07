@@ -165,7 +165,7 @@ class _GrowthActivityPageState extends State<GrowthActivityPage> {
               Text(
                 '${switch (quote['speaker']) {
                   'user' => '你',
-                  'assistant' => '墨儿',
+                  'assistant' => '助手',
                   _ => '原话',
                 }}'
                 '${_text(quote['at']).isEmpty ? '' : ' · ${quote['at']}'}'
@@ -347,7 +347,7 @@ class _GrowthActivityPageState extends State<GrowthActivityPage> {
 
   Widget _buildPage() => Scaffold(
     appBar: AppBar(
-      title: const Text('墨儿的成长'),
+      title: const Text('助手的成长'),
       actions: [
         IconButton(
           tooltip: '刷新记录',
@@ -365,7 +365,7 @@ class _GrowthActivityPageState extends State<GrowthActivityPage> {
             MediaQuery.sizeOf(context).width < 550 ? 12 : 30,
           ),
           children: [
-            _paragraph('苏墨儿 ／ 相处手记', style: _readingTheme.textTheme.labelLarge),
+            _paragraph('语音陪伴助手 ／ 相处手记', style: _readingTheme.textTheme.labelLarge),
             _paragraph('从真实对话回看她怎样回应，以及最后留下了什么。'),
             Wrap(
               spacing: 8,

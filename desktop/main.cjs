@@ -87,13 +87,13 @@ function createTray(window) {
   const iconPath = path.join(app.getAppPath(), "build", "icon.png");
   const icon = nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 });
   tray = new Tray(icon);
-  tray.setToolTip("苏墨儿仍在后台陪伴");
+  tray.setToolTip("语音陪伴助手仍在后台陪伴");
   trayController = window ? wireTrayLifecycle({ app, window, tray }) : {
     showWindow: () => void createWindow(false),
     quitApplication: () => app.quit(),
   };
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: "打开苏墨儿", click: trayController.showWindow },
+    { label: "打开语音陪伴助手", click: trayController.showWindow },
     { label: "复制浏览器配对链接", enabled: Boolean(serviceUrl && accessToken), click: () => {
       clipboard.writeText(`${serviceUrl}/?instance=${encodeURIComponent(instanceToken)}#access=${encodeURIComponent(accessToken)}`);
     } },
@@ -102,7 +102,7 @@ function createTray(window) {
       const directory = path.join(app.getPath("userData"), "diagnostics");
       try { mkdirSync(directory, { recursive: true }); void shell.openPath(directory).catch(() => {}); } catch {}
     } },
-    { label: "退出苏墨儿", click: trayController.quitApplication },
+    { label: "退出语音陪伴助手", click: trayController.quitApplication },
   ]));
 }
 
@@ -114,7 +114,7 @@ async function waitFor(url, expected, attempts = 80) {
         const health = await response.json();
         if (health.instanceToken !== expected.instanceToken
           || health.instance?.dataIdentity !== expected.dataIdentity) {
-          throw new Error("本地端口上的服务不属于当前苏墨儿实例");
+          throw new Error("本地端口上的服务不属于当前语音陪伴助手实例");
         }
         return;
       }
@@ -255,7 +255,7 @@ if (hasSingleInstanceLock) app.whenReady().then(() =>
   createWindow().catch((error) => {
     const message = error instanceof Error ? error.stack || error.message : String(error);
     writeStartupLog(`fatal=${message}`);
-    dialog.showErrorBox("苏墨儿启动失败", `${message}\n\n日志：${path.join(app.getPath("userData"), "electron-startup.log")}`);
+    dialog.showErrorBox("语音陪伴助手启动失败", `${message}\n\n日志：${path.join(app.getPath("userData"), "electron-startup.log")}`);
     app.quit();
   }),
 );

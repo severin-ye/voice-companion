@@ -56,7 +56,7 @@ async function main(): Promise<void> {
 
   const ttsChunks: Buffer[] = [];
   for await (const chunk of synthesizeConfiguredSpeech({env,
-    text: process.argv[3] || "墨儿，请简短回答我。",
+    text: process.argv[3] || "助手，请简短回答我。",
 
 
 

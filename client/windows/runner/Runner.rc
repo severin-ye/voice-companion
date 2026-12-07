@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Sumoer Project" "\0"
-            VALUE "FileDescription", "苏墨儿" "\0"
+            VALUE "CompanyName", "Voice Companion Project" "\0"
+            VALUE "FileDescription", "语音陪伴助手" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "sumoer" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.severin. All rights reserved." "\0"
             VALUE "OriginalFilename", "sumoer.exe" "\0"
-            VALUE "ProductName", "苏墨儿" "\0"
+            VALUE "ProductName", "语音陪伴助手" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

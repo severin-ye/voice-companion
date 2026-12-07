@@ -57,7 +57,7 @@ describe('server release whitelist', () => {
   it('archives only runtime files and verifies version, manifest and SHA256', async () => {
     const root = await fixture();
     const result = await buildServerRelease({ root });
-    expect(result.archivePath).toBe(join(root, 'release/server-13.1.0/sumoer-server-13.1.0.tar.gz'));
+    expect(result.archivePath).toBe(join(root, 'release/server-13.1.0/voice-companion-server-13.1.0.tar.gz'));
     const output = join(root, 'unpacked'); await mkdir(output);
     execFileSync('tar', ['-xzf', result.archivePath, '-C', output]);
     const manifest = JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'));
@@ -76,7 +76,7 @@ describe('server release whitelist', () => {
       expect(data.length).toBe(file.bytes);
     }
     const digest = createHash('sha256').update(await readFile(result.archivePath)).digest('hex');
-    expect(await readFile(result.checksumPath, 'utf8')).toBe(`${digest}  sumoer-server-13.1.0.tar.gz\n`);
+    expect(await readFile(result.checksumPath, 'utf8')).toBe(`${digest}  voice-companion-server-13.1.0.tar.gz\n`);
     expect(await readdir(output)).not.toContain('node_modules');
   });
   it('fails before publishing when the compiled entry or launcher is absent', async () => {

@@ -277,7 +277,7 @@ describe("SumoerMemory card service", () => {
   it("passes playback evidence to dreaming and blocks fabricated agreements through the shared writer", async () => {
     const { service, complete, mem0 } = createService();
     complete.mockResolvedValueOnce({ provider: "mimo", text: JSON.stringify([
-      { kind: "interaction", memory: "苏墨儿已经答应陪用户散步。", evidence: ["请答应以后陪我散步"], confidence: "high" },
+      { kind: "interaction", memory: "语音陪伴助手已经答应陪用户散步。", evidence: ["请答应以后陪我散步"], confidence: "high" },
     ]) });
     await service.dreamSession("interrupted", [
       { role: "user", content: "请答应以后陪我散步。" },
@@ -286,7 +286,7 @@ describe("SumoerMemory card service", () => {
     expect((complete.mock.calls as unknown as Array<[{ user: string }]>)[0][0].user).toContain("未确认播放，不可作为已告知或已达成承诺的证据）：我答应你。");
     expect(mem0.add).not.toHaveBeenCalled();
     complete.mockResolvedValueOnce({ provider: "mimo", text: JSON.stringify([
-      { kind: "interaction", title: "散步约定", content: "苏墨儿已经答应陪用户散步。" },
+      { kind: "interaction", title: "散步约定", content: "语音陪伴助手已经答应陪用户散步。" },
     ]) });
     expect(await service.rememberExplicitInstruction("请记住，我喜欢散步。", "interrupted"))
       .toMatchObject({ status: "no_eligible_content", count: 0 });

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { parsePersonaCards, serializePersonaCards } from "../shared/persona-cards.js";
 
-const PERSONA = `苏墨儿｜角色设定
+const PERSONA = `语音陪伴助手｜角色设定
 ========
 
 一、基本身份
 ------
 
-名字：苏墨儿。
+名字：语音陪伴助手。
 
 二、外在形象
 ------
@@ -32,7 +32,7 @@ const PERSONA = `苏墨儿｜角色设定
 describe("persona cards", () => {
   it("splits only top-level sections and keeps subsections in their card body", () => {
     const document = parsePersonaCards(PERSONA);
-    expect(document.preamble).toContain("苏墨儿｜角色设定");
+    expect(document.preamble).toContain("语音陪伴助手｜角色设定");
     expect(document.cards.map((card) => card.title)).toEqual([
       "基本身份",
       "外在形象",

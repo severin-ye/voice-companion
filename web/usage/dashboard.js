@@ -140,7 +140,7 @@
       }
       if (revision !== state.revision || !state.authorized) throw new Error('changed');
       const data = { schema:'sumoer.usage-export.v1', exportedAt:new Date().toISOString(), range:summary.range, filters:Object.fromEntries(q), summary, events:[...events.values()].sort((a,b) => a.seq-b.seq), provenance:{ source:'authenticated-local-ledger', complete, latestCursor:cursor, maxPages:200, maxRows:40000, note:complete ? '按 id 合并分页记录；导出期间仍可能有正在完成的调用。' : '达到 200 页上限，此文件不完整。请缩小时间范围重新导出。', coverage:state.catalog?.coverage, pricing:state.catalog?.pricing, balanceScope:'account; not project consumption' } };
-      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' })); const a = node('a'); a.href = url; a.download = '苏墨儿费用记录-' + new Date().toISOString().slice(0,10) + (complete ? '' : '-不完整') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' })); const a = node('a'); a.href = url; a.download = '语音陪伴助手费用记录-' + new Date().toISOString().slice(0,10) + (complete ? '' : '-不完整') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       text('update', complete ? `已导出 ${events.size} 条记录。` : '导出不完整：达到 200 页 / 40000 条上限，请缩小时间范围。');
     } catch { if (state.authorized) text('update', '导出未完成：连接失败或筛选已变化，请重试；未下载不完整文件。'); }
     finally { state.exporting = false; $('export').disabled = !state.authorized || !state.summary; }

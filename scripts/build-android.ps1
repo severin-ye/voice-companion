@@ -20,7 +20,7 @@ try {
   if (!(Test-Path -LiteralPath $taskApk)) { throw 'A signed installable APK was not produced.' }
   $taskOutput=Join-Path $taskRoot 'release'
   New-Item -ItemType Directory -Force $taskOutput | Out-Null
-  $taskTarget=Join-Path $taskOutput "苏墨儿 Android $taskVersion $Configuration.apk"
+  $taskTarget=Join-Path $taskOutput "语音陪伴助手 Android $taskVersion $Configuration.apk"
   Copy-Item -LiteralPath $taskApk -Destination $taskTarget
   Get-FileHash -LiteralPath $taskTarget -Algorithm SHA256 | Format-List
 } finally { Pop-Location }

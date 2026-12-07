@@ -32,7 +32,7 @@ class SumoerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: '苏墨儿',
+    title: '语音陪伴助手',
     theme: ThemeData(
       brightness: Brightness.dark,
       useMaterial3: true,
@@ -344,7 +344,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '苏墨儿',
+                    '语音陪伴助手',
                     style: TextStyle(
                       fontFamily: 'KaiTi',
                       fontSize: 26,
@@ -357,7 +357,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             else
               const Expanded(
                 child: Text(
-                  '苏墨儿',
+                  '语音陪伴助手',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontFamily: 'KaiTi', fontSize: 22),
@@ -567,7 +567,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                     ? '正在挂断'
                     : m.stage.isNotEmpty
                     ? m.stage
-                    : '墨儿正在听')
+                    : '助手正在听')
               : '今晚还没有通话',
           textAlign: TextAlign.center,
           style: TextStyle(
@@ -663,7 +663,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      m.stage.isEmpty ? '墨儿正在想' : m.stage,
+                      m.stage.isEmpty ? '助手正在想' : m.stage,
                       style: const TextStyle(color: jade, fontSize: 12),
                     ),
                   ),
@@ -687,7 +687,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                     maxLines: 5,
                     enabled: m.connected && !m.calling,
                     decoration: InputDecoration(
-                      hintText: m.calling ? '通话中，可直接开口' : '也可以先打字告诉墨儿……',
+                      hintText: m.calling ? '通话中，可直接开口' : '也可以先打字告诉助手……',
                       contentPadding: const EdgeInsets.all(14),
                     ),
                     onSubmitted: (_) => send(),
@@ -758,7 +758,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
               ? '正在挂断'
               : m.stage.isNotEmpty
               ? m.stage
-              : '墨儿正在听')
+              : '助手正在听')
         : '今晚还没有通话';
     return ColoredBox(
       color: ink,
@@ -914,7 +914,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                 children: [
                   Expanded(
                     child: Text(
-                      m.stage.isEmpty ? '墨儿正在想' : m.stage,
+                      m.stage.isEmpty ? '助手正在想' : m.stage,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: jade, fontSize: 12),
@@ -993,7 +993,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                       maxLines: 3,
                       enabled: m.connected,
                       decoration: const InputDecoration(
-                        hintText: '也可以先打字告诉墨儿……',
+                        hintText: '也可以先打字告诉助手……',
                       ),
                       onSubmitted: (_) => send(),
                     ),
@@ -1035,7 +1035,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                 : CrossAxisAlignment.start,
             children: [
               Text(
-                user ? '用户' : '墨儿',
+                user ? '用户' : '助手',
                 style: const TextStyle(fontSize: 11, color: jade),
               ),
               const SizedBox(height: 6),
@@ -1424,7 +1424,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           ),
         ),
         setting(
-          '墨儿的成长',
+          '助手的成长',
           '回看相处中的回应、变化和实际保存的内容',
           TextButton(
             onPressed: !m.connected
@@ -1474,12 +1474,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         }),
         interruptionSetting(),
         idleEndSetting(),
-        toggle('实时语音提示音', '通话接通、墨儿说完、说话结束和搜索等待', m.cues['enabled'] == true, (
+        toggle('实时语音提示音', '通话接通、助手说完、说话结束和搜索等待', m.cues['enabled'] == true, (
           v,
         ) {
           m.cues['enabled'] = v;
         }),
-        toggle('接通与墨儿说完', '首次接通及墨儿自然播完后提示', m.cues['readyEnabled'] == true, (
+        toggle('接通与助手说完', '首次接通及助手自然播完后提示', m.cues['readyEnabled'] == true, (
           v,
         ) {
           m.cues['readyEnabled'] = v;
@@ -1513,7 +1513,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   children: [
                     for (final item in const [
                       ('connected', '连上通话'),
-                      ('ready', '墨儿说完'),
+                      ('ready', '助手说完'),
                       ('end', '说话结束'),
                       ('search-quick', '快速搜索'),
                       ('search-deep', '深度阅读'),
@@ -1534,7 +1534,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         const SizedBox(height: 16),
         RecoverySettingsCard(model: m),
         Text(
-          '苏墨儿 $productVersion · ${(m.health?['runtime'] as Map?)?['mode'] ?? '已连接'}',
+          '语音陪伴助手 $productVersion · ${(m.health?['runtime'] as Map?)?['mode'] ?? '已连接'}',
           style: const TextStyle(color: jade, fontSize: 12),
         ),
         if (Platform.isWindows)
@@ -1603,7 +1603,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         ),
         if (!compact)
           const Text(
-            '100% 为原始音量，超过后增强。只调节墨儿说话的声音，提示音单独设置；保存在当前设备。',
+            '100% 为原始音量，超过后增强。只调节助手说话的声音，提示音单独设置；保存在当前设备。',
             style: TextStyle(color: jade, fontSize: 12, height: 1.6),
           ),
       ],
@@ -1612,7 +1612,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   Widget interruptionSetting() {
     const modes = {
-      'sensitive': ('灵敏', '轻声或较短的插话也容易触发，周围杂音也可能让墨儿暂停。'),
+      'sensitive': ('灵敏', '轻声或较短的插话也容易触发，周围杂音也可能让助手暂停。'),
       'balanced': ('均衡', '兼顾插话响应与抗干扰，适合安静环境中的日常陪聊。'),
       'noiseResistant': ('抗干扰', '更能过滤短促杂音；轻声或很短的插话可能需要说得更完整。'),
     };
@@ -1625,7 +1625,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             const Text('打断灵敏度', style: TextStyle(fontSize: 17)),
             const SizedBox(height: 6),
             const Text(
-              '选择你开口后，墨儿多快停下来听。',
+              '选择你开口后，助手多快停下来听。',
               style: TextStyle(color: jade, fontSize: 12),
             ),
             const SizedBox(height: 14),
@@ -1732,7 +1732,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 6),
           const Text(
-            '墨儿说话和环境杂音不会重新计时。保存在当前设备。',
+            '助手说话和环境杂音不会重新计时。保存在当前设备。',
             style: TextStyle(color: jade, fontSize: 12),
           ),
         ],
@@ -1804,7 +1804,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     final store = m.memorySyncStoreId;
     final source = m.personaEditSource;
     await editText(
-      '墨儿的人设',
+      '助手的人设',
       initial,
       (value) => m.savePersona(
         value,
@@ -2253,7 +2253,7 @@ class _ServerCredentialCardState extends State<ServerCredentialCard> {
                   ? '正在核对手机状态'
                   : linked
                   ? label
-                  : '把墨儿带到枕边',
+                  : '把助手带到枕边',
               style: const TextStyle(fontFamily: 'KaiTi', fontSize: 32),
             ),
             const SizedBox(height: 12),
@@ -2300,7 +2300,7 @@ class _ServerCredentialCardState extends State<ServerCredentialCard> {
               const Padding(
                 padding: EdgeInsets.only(bottom: 14),
                 child: Text(
-                  '手机休眠后，请先在手机打开苏墨儿，恢复待连接。',
+                  '手机休眠后，请先在手机打开语音陪伴助手，恢复待连接。',
                   style: TextStyle(color: jade, fontSize: 12),
                 ),
               ),
@@ -2480,7 +2480,7 @@ class _ConnectionFormState extends State<ConnectionForm> {
               },
         child: Padding(
           padding: const EdgeInsets.all(14),
-          child: Text(busy ? '正在连接……' : '连接墨儿'),
+          child: Text(busy ? '正在连接……' : '连接助手'),
         ),
       ),
     ],

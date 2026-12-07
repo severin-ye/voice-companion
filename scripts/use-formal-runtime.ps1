@@ -41,10 +41,10 @@ if ($StartIfNeeded) {
   }
   $candidates = @(
     (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\sumoer-companion-flutter\sumoer.exe'),
-    (Join-Path $projectRoot "release\$expectedVersion\win-unpacked\苏墨儿.exe"),
-    (Join-Path $projectRoot 'release\win-unpacked\苏墨儿.exe'),
-    (Join-Path $projectRoot ".worktrees\release-$expectedVersion\release\win-unpacked\苏墨儿.exe"),
-    (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\sumoer-companion\苏墨儿.exe')
+    (Join-Path $projectRoot "release\$expectedVersion\win-unpacked\语音陪伴助手.exe"),
+    (Join-Path $projectRoot 'release\win-unpacked\语音陪伴助手.exe'),
+    (Join-Path $projectRoot ".worktrees\release-$expectedVersion\release\win-unpacked\语音陪伴助手.exe"),
+    (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\sumoer-companion\语音陪伴助手.exe')
   )
   $exe = $candidates | Where-Object {
     (Test-Path -LiteralPath $_ -PathType Leaf) -and
@@ -52,7 +52,7 @@ if ($StartIfNeeded) {
   } | Select-Object -First 1
   if (-not $exe) { throw "找不到当前版本 $expectedVersion 的可执行文件，请先完成打包或安装。" }
   if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
-    throw "找不到已安装的苏墨儿：$exe。请先安装应用。原服务检查结果：$lastFailure"
+    throw "找不到已安装的语音陪伴助手：$exe。请先安装应用。原服务检查结果：$lastFailure"
   }
   Start-Process -FilePath $exe -ArgumentList '--background' -WindowStyle Hidden
   $deadline = [DateTime]::UtcNow.AddSeconds(30)
@@ -63,7 +63,7 @@ if ($StartIfNeeded) {
       return
     } catch { $lastFailure = $_.Exception.Message }
   } while ([DateTime]::UtcNow -lt $deadline)
-  throw "苏墨儿未能在30秒内就绪：$lastFailure"
+  throw "语音陪伴助手未能在30秒内就绪：$lastFailure"
 }
 
 Assert-ReadableNonEmptyFile $envPath '正式配置'
@@ -129,12 +129,12 @@ if ([string]::IsNullOrWhiteSpace([string]$processPath)) {
   throw "无法确认正式进程的可执行文件路径：PID=$($runtime.pid)"
 }
 $processName = Split-Path -Leaf $processPath
-if ($processName -eq '苏墨儿.exe' -and
+if ($processName -eq '语音陪伴助手.exe' -and
     ((Get-Item -LiteralPath $processPath).VersionInfo.ProductVersion -replace '[+].*$', '') -ne $expectedVersion) {
   throw "正在运行旧版本，请退出旧实例后重新启动当前版本 $expectedVersion。"
 }
-if (@('苏墨儿.exe', 'electron.exe', 'node.exe') -notcontains $processName) {
-  throw "运行记录指向了非苏墨儿桌面进程：$processPath"
+if (@('语音陪伴助手.exe', 'electron.exe', 'node.exe') -notcontains $processName) {
+  throw "运行记录指向了非语音陪伴助手桌面进程：$processPath"
 }
 
 try {

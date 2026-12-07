@@ -25,7 +25,7 @@ type SearchBackend = { search(query: string, options: { topK: number; filters: R
 /** A question may compare user reality with role fiction; do not force both into one world. */
 export function memoryQueryWorlds(query:string):string[]{
   if(isAssistantProfileQuestion(query)) return isUserProfileQuestion(query)?['real','fictional']:['fictional'];
-  const fictional=/(?:故事里|故事中|剧情|虚构|角色设定|你(?:今年|现在|目前|是)?(?:多大|几岁|多少岁)|(?:你的?|苏墨儿的?|墨儿的?|莫儿的?|角色)(?:(?!我(?:的|自己|本人|在|是|出生|生日|家乡|故乡|年龄))[^。！？!?]){0,24}(?:年龄|身世|故乡|家乡|老家|出生|生日|背景)|故事.{0,12}(?:讲到哪|进度|结局|续讲|继续|接着)|(?:继续|接着|续讲).{0,16}(?:故事|剧情))/u.test(query);
+  const fictional=/(?:故事里|故事中|剧情|虚构|角色设定|你(?:今年|现在|目前|是)?(?:多大|几岁|多少岁)|(?:你的?|语音陪伴助手的?|助手的?|助手的?|角色)(?:(?!我(?:的|自己|本人|在|是|出生|生日|家乡|故乡|年龄))[^。！？!?]){0,24}(?:年龄|身世|故乡|家乡|老家|出生|生日|背景)|故事.{0,12}(?:讲到哪|进度|结局|续讲|继续|接着)|(?:继续|接着|续讲).{0,16}(?:故事|剧情))/u.test(query);
   if(fictional)return /(?:我自己|我的现实|我的计划|我的经历|我的学校|区分|分别|对比)/u.test(query)?['real','fictional']:['fictional'];
   return [/(?:假设|假如|要是)/u.test(query.replace(/(?:假设|假如|要是)我(?:忘了|忘记了|不记得了)[，,]?/gu,''))?'hypothetical':/(?:转述|引用|朋友说)/u.test(query)?'quoted':'real'];
 }
@@ -52,14 +52,14 @@ export async function queryMemories(
     const roleProfile=isAssistantProfileQuestion(query)&&scope.world==='fictional';
     const userHome=isUserProfileQuestion(query)&&hometownQuery(query)&&(scope.world||'real')==='real';
     const profileSubjectMatches=(m:Record<string,unknown>)=>roleProfile
-      ? m.subject==='assistant' || m.subject==='story_character' && /(?:苏墨儿|墨儿|莫儿|(?:^|[\n。])角色(?:的|当前|年龄|生日|身世|家乡|故乡|出身))/u.test(String(m.memory||''))
+      ? m.subject==='assistant' || m.subject==='story_character' && /(?:语音陪伴助手|助手|(?:^|[\n。])角色(?:的|当前|年龄|生日|身世|家乡|故乡|出身))/u.test(String(m.memory||''))
       : !userHome || m.subject==='user';
     const relevance=(memory:string,m:Record<string,unknown>={})=>Math.max(memoryRelevance(query,memory),
       profileSubjectMatches({...m,memory})&&hometownProfileMatch(query,parseMemoryCardText(memory).content,String(m.world||scope.world||'real')) ? .6 : 0);
     const options = { topK: Math.max(topK * 3, 24), filters: { user_id: "severin", agent_id: "sumoer" } };
     const work = backend ? Promise.all([
       backend.search(query, options), backend.search(`用户的沟通、相处、兴趣与回答偏好：${query}`, options),
-      backend.search(`用户与苏墨儿的约定、承诺、共同计划和未来安排：${query}`, options),
+      backend.search(`用户与语音陪伴助手的约定、承诺、共同计划和未来安排：${query}`, options),
     ]).catch(error => { if (!authority || !Object.keys(authority).length) throw error; indexError = error instanceof Error ? error.message : String(error); return []; }) : Promise.resolve([]);
     const results = signal ? await Promise.race([work, new Promise<never>((_, reject) => {
       abort = () => reject(new Error("记忆查询已取消")); signal.addEventListener("abort", abort, {once:true}); if (signal.aborted) abort();

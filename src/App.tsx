@@ -305,7 +305,7 @@ export function App() {
     : callState === "idle"
       ? "今晚还没有通话"
       : callState === "connected"
-        ? "墨儿正在听"
+        ? "助手正在听"
         : callState === "connecting"
           ? "正在接通"
           : "正在连接语音";
@@ -317,7 +317,7 @@ export function App() {
       <header className="topbar">
         <button className="wordmark" onClick={() => setPage("call")}>
           <span className="seal">墨</span>
-          <span><strong>苏墨儿</strong><small>语音陪伴</small></span>
+          <span><strong>语音陪伴助手</strong><small>语音陪伴</small></span>
         </button>
         <div className="topbar-status">
         <button ref={dreamPillRef} className={`dream-pill ${currentDream?.dreamStatus || "idle"}`} onClick={() => setDreamPanelOpen((value) => {
@@ -409,14 +409,14 @@ export function App() {
                   <div className="empty-copy"><BookHeart /><p>用户开口以后，我会把真正重要的事记下来。</p></div>
                 ) : messages.map((message) => (
                   <article className={`message ${message.role}`} key={message.id}>
-                    <small>{message.role === "assistant" ? "墨儿" : "用户"}</small>
+                    <small>{message.role === "assistant" ? "助手" : "用户"}</small>
                     <p><RenderMessageContent content={message.content} segments={message.segments} /></p>
                     {message.sources?.length ? <div className="message-sources">{message.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title}</a>)}</div> : null}
                   </article>
                 ))}
               </div>
               <div className="composer">
-                <input value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void sendText(); }} placeholder="也可以先打字告诉墨儿……" />
+                <input value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void sendText(); }} placeholder="也可以先打字告诉助手……" />
                 <button onClick={() => void sendText()} disabled={!input.trim() || sending} aria-label="发送"><Send size={18} /></button>
               </div>
             </aside>
@@ -426,7 +426,7 @@ export function App() {
         {page === "memory" && (
           <section className="content-page">
             <div className="memory-page-heading">
-              <div className="page-title"><p>长久记得</p><h2>墨儿记住的事情</h2><span>导入记忆与对话记忆统一按最后修改时间排列；当前版本会在对话中提供给苏墨儿。</span></div>
+              <div className="page-title"><p>长久记得</p><h2>助手记住的事情</h2><span>导入记忆与对话记忆统一按最后修改时间排列；当前版本会在对话中提供给语音陪伴助手。</span></div>
               <div className="memory-heading-actions">
                 <button className="secondary-action" onClick={async () => {
                   const next = !memoryLogsOpen;
@@ -449,7 +449,7 @@ export function App() {
             {memoryImportOpen ? (
               <section className="memory-import-panel">
                 <strong>用自然语言添加记忆</strong>
-                <p>写下要墨儿长期记住的内容。保存时会自动整理成一张或多张“标题 + Markdown 正文”卡片，不会凭空补充事实。</p>
+                <p>写下要助手长期记住的内容。保存时会自动整理成一张或多张“标题 + Markdown 正文”卡片，不会凭空补充事实。</p>
                 <textarea value={memoryImportText} onChange={(event) => setMemoryImportText(event.target.value)} placeholder="例如：以后一直叫我用户。我睡前更喜欢安静陪伴，不要主动找新话题。" />
                 <div>
                   <button className="secondary-action" onClick={() => { setMemoryImportOpen(false); setMemoryImportText(""); }}>取消</button>
@@ -543,7 +543,7 @@ export function App() {
             {historyHasMore ? <button className="secondary-action" disabled={historyLoading} onClick={() => void loadOlderHistory()}>{historyLoading ? "载入中…" : "载入更早的对话"}</button> : null}
             <div className="history-list">
               {messages.map((message) => (
-                <article key={message.id}><small>{message.role === "assistant" ? "墨儿" : "用户"}</small><p><RenderMessageContent content={message.content} segments={message.segments} /></p><time>{message.createdAt ? new Date(message.createdAt).toLocaleString("zh-CN") : "本次会话"}</time></article>
+                <article key={message.id}><small>{message.role === "assistant" ? "助手" : "用户"}</small><p><RenderMessageContent content={message.content} segments={message.segments} /></p><time>{message.createdAt ? new Date(message.createdAt).toLocaleString("zh-CN") : "本次会话"}</time></article>
               ))}
             </div>
             <div className="history-end" ref={historyEndRef} aria-hidden="true" />
@@ -553,7 +553,7 @@ export function App() {
         {page === "settings" && (
           <section className="content-page settings-page">
             <div className="page-title"><p>清楚明白</p><h2>设置与连接</h2><span>缺什么就明确显示什么，不用一句“连接失败”含糊过去。</span></div>
-            <article className="setting-card"><div><strong>应用版本</strong><p>苏墨儿 {appVersion}</p></div></article>
+            <article className="setting-card"><div><strong>应用版本</strong><p>语音陪伴助手 {appVersion}</p></div></article>
             <div className="settings-grid">
               <article className="setting-card"><div><strong>推理模型</strong><p>聊天使用 DeepSeek 4.1 Flash，联网使用 DeepSeek 官方搜索与网页读取。语音识别和朗读继续使用豆包。</p></div><span>DeepSeek 4.1 Flash</span></article>
               <article className="setting-card"><div><strong>短期上下文轮数</strong><p>默认 50 轮，可输入 1–500；当前未挂断的整段通话始终完整保留。</p></div><input type="number" min={MIN_CONTEXT_ROUNDS} max={MAX_CONTEXT_ROUNDS} step={1} value={contextRoundsInput} onChange={(event) => setContextRoundsInput(event.target.value)} onBlur={() => {
@@ -561,7 +561,7 @@ export function App() {
                 setContextRoundsInput(normalized);
                 localStorage.setItem(CONTEXT_ROUNDS_STORAGE_KEY, normalized);
               }} aria-label="短期上下文轮数" /></article>
-              <article className="setting-card"><div><strong>苏墨儿的人设</strong><p>这是长期维护的正式人设，保存后下一次对话立即生效。</p></div><button className="secondary-action" onClick={async () => {
+              <article className="setting-card"><div><strong>语音陪伴助手的人设</strong><p>这是长期维护的正式人设，保存后下一次对话立即生效。</p></div><button className="secondary-action" onClick={async () => {
                 try {
                   const result = await api.personaCards();
                   setPersonaDocument(result);
@@ -573,7 +573,7 @@ export function App() {
               <article className="setting-card"><div><strong>十分钟静默结束</strong><p>睡着后尽快结束，避免继续消耗额度。</p></div><button className={`switch ${autoEnd ? "on" : ""}`} onClick={() => setAutoEnd((value) => !value)} aria-label="切换自动结束"><span /></button></article>
               <article className="setting-card"><div><strong>实时语音提示音</strong><p>下次通话起生效；睡前模式会自动使用更轻的提示音 profile。</p></div><button className={`switch ${voiceCueSettings.enabled ? "on" : ""}`} onClick={() => updateVoiceCueSettings({ enabled: !voiceCueSettings.enabled })} aria-label="切换实时语音提示音"><span /></button></article>
               <CuePreview settings={voiceCueSettings} sleepMode={sleepMode} disabled={callState !== "idle"} />
-              <article className="setting-card"><div><strong>Ready 提示音</strong><p>墨儿自然播完后提示可以开口；打断或取消时不播放。</p></div><button disabled={!voiceCueSettings.enabled} className={`switch ${voiceCueSettings.readyEnabled ? "on" : ""}`} onClick={() => updateVoiceCueSettings({ readyEnabled: !voiceCueSettings.readyEnabled })} aria-label="切换 Ready 提示音"><span /></button></article>
+              <article className="setting-card"><div><strong>Ready 提示音</strong><p>助手自然播完后提示可以开口；打断或取消时不播放。</p></div><button disabled={!voiceCueSettings.enabled} className={`switch ${voiceCueSettings.readyEnabled ? "on" : ""}`} onClick={() => updateVoiceCueSettings({ readyEnabled: !voiceCueSettings.readyEnabled })} aria-label="切换 Ready 提示音"><span /></button></article>
               <article className="setting-card"><div><strong>End 提示音</strong><p>你的话已提交识别时轻声确认；不会因普通短暂停顿触发。</p></div><button disabled={!voiceCueSettings.enabled} className={`switch ${voiceCueSettings.endEnabled ? "on" : ""}`} onClick={() => updateVoiceCueSettings({ endEnabled: !voiceCueSettings.endEnabled })} aria-label="切换 End 提示音"><span /></button></article>
               <article className="setting-card"><div><strong>提示音音量</strong><p>当前 {Math.round(voiceCueSettings.volume * 100)}%；End 素材本身仍显著轻于 Ready。</p></div><input className="cue-volume" type="range" min={0} max={100} step={5} disabled={!voiceCueSettings.enabled} value={Math.round(voiceCueSettings.volume * 100)} onChange={(event) => updateVoiceCueSettings({ volume: Number(event.target.value) / 100 })} aria-label="提示音音量" /></article>
               <article className="setting-card"><div><strong>搜索等待音</strong><p>仅实时语音联网搜索时播放；快速搜索与深度阅读使用不同节奏。</p></div><button disabled={!voiceCueSettings.enabled} className={`switch ${voiceCueSettings.searchEnabled ? "on" : ""}`} onClick={() => updateVoiceCueSettings({ searchEnabled: !voiceCueSettings.searchEnabled })} aria-label="切换搜索等待音"><span /></button></article>
@@ -584,7 +584,7 @@ export function App() {
               <article className="setting-card"><div><strong>最近一次语音延迟</strong><p>{voiceMetrics ? `识别 ${voiceMetrics.asrMs}ms · 模型首字 ${voiceMetrics.modelFirstTokenMs ?? "—"}ms · 首段语音 ${voiceMetrics.firstAudioMs}ms` : "完成一次真实语音对话后显示分段延迟"}</p></div><span className="state-text">{voiceMetrics?.endToFirstAudioMs ? `${voiceMetrics.endToFirstAudioMs}ms` : "待测"}</span></article>
             </div>
             {personaOpen && personaDocument ? (
-              <section className="persona-editor" aria-label="编辑苏墨儿的人设">
+              <section className="persona-editor" aria-label="编辑语音陪伴助手的人设">
                 <div><strong>正式人设卡片</strong><p>一级章节一张卡片。点击编辑、拖动排序；保存后自动合成为完整人设，原始交接文件不会被改动。</p></div>
                 <PersonaCards document={personaDocument} onChange={setPersonaDocument} />
                 <div className="editor-actions">

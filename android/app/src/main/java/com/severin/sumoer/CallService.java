@@ -134,7 +134,7 @@ public final class CallService extends Service {
         manager.createNotificationChannel(new NotificationChannel("voice", "语音通话", NotificationManager.IMPORTANCE_LOW));
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         PendingIntent stop = PendingIntent.getService(this, 1, new Intent(this, CallService.class).setAction(STOP), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Notification notification = new Notification.Builder(this, "voice").setSmallIcon(com.severin.sumoer.R.drawable.ic_sumoer).setContentTitle("苏墨儿正在通话")
+        Notification notification = new Notification.Builder(this, "voice").setSmallIcon(com.severin.sumoer.R.drawable.ic_sumoer).setContentTitle("语音陪伴助手正在通话")
             .setContentText("锁屏后继续，点击挂断结束通话").setContentIntent(open).setOngoing(true).setCategory(Notification.CATEGORY_CALL)
             .addAction(new Notification.Action.Builder(null, "挂断", stop).build()).build();
         if (Build.VERSION.SDK_INT >= 30) startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE | ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);

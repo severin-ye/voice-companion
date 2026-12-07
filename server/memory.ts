@@ -578,7 +578,7 @@ export class SumoerMemory {
             id:record.id, kind:'interaction' as const, memory:record.content+prior,
             source:'growth', subject:'assistant', world:'real', recordedAt:record.createdAt,
             evidence:record.sources.filter(s=>s.role==='assistant' && (!nonSexualRoleOnly || !sexualizedRoleMemory(s.content))).map(s=>s.content.slice(0,200)),
-            allowedUse:'墨儿自己的判断；此前版本仅作回顾，不得作为用户的事实。',
+            allowedUse:'助手自己的判断；此前版本仅作回顾，不得作为用户的事实。',
           };
         });
         const data = {facts:[],preferences:[],interactions:sources.map(s=>s.memory),sources,review:[]};
@@ -1276,7 +1276,7 @@ export class SumoerMemory {
           &&claim.evidence.includes(anchor.adoption)))
         &&exact.dispositions.every(d=>d.verdict==='replace'&&!d.question))return exact;
     }
-    const input={purpose:purpose||'explicit-source-repair',allowNewClaims:purpose!=='target-maintenance',contextTurns:turns,adoptedGuidanceSources:purpose==='target-maintenance'?[]:adoptedCommunicationAnchors(turns),currentAdoptedGuidance:currentAdoptedGuidance(turns,focus),targets,currentUserText:focus,nonSexualRoleOnly,asOf:new Date().toISOString(),conversationIdentity:{assistantId:AGENT_ID,assistantName:'苏墨儿',userAddress:'用户',scope:'speaker_reference_only'},ownerGuidance:{text:ownerGuidance.text,revision:ownerGuidance.revision}};
+    const input={purpose:purpose||'explicit-source-repair',allowNewClaims:purpose!=='target-maintenance',contextTurns:turns,adoptedGuidanceSources:purpose==='target-maintenance'?[]:adoptedCommunicationAnchors(turns),currentAdoptedGuidance:currentAdoptedGuidance(turns,focus),targets,currentUserText:focus,nonSexualRoleOnly,asOf:new Date().toISOString(),conversationIdentity:{assistantId:AGENT_ID,assistantName:'语音陪伴助手',userAddress:'用户',scope:'speaker_reference_only'},ownerGuidance:{text:ownerGuidance.text,revision:ownerGuidance.revision}};
     // Extract independently before showing old cards: a wrong old subject/world
     // must not become the anchor for both model passes.
     const draft=proposal===undefined?await this.completeChatFn({requested:memoryProvider(this.env),usageStage:'memory.source-extract',system:promptText("memory.source-compilation", { "AGE_SCOPE_RULE": promptText("memory.age-scope") }),user:JSON.stringify({...input,targets:[]}),webSearch:false,env:this.env}):{text:JSON.stringify(proposal)};

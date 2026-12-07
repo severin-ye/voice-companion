@@ -61,10 +61,10 @@ public final class MainActivity extends Activity implements CallService.Sink {
     }
     private void showConnection() {
         createRoot();
-        root.addView(text("苏墨儿", 28));
+        root.addView(text("语音陪伴助手", 28));
         root.addView(text("输入完整 HTTPS 配对链接。配对凭据只用于本次连接；此设备仅记住服务地址。", 16));
         EditText input = new EditText(this); input.setSingleLine(true); input.setTextColor(Color.WHITE); input.setHintTextColor(Color.GRAY); input.setHint("https://服务地址/#access=…"); input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI); input.setText(origin); root.addView(input);
-        Button connect = new Button(this); connect.setText("连接苏墨儿"); root.addView(connect);
+        Button connect = new Button(this); connect.setText("连接语音陪伴助手"); root.addView(connect);
         TextView error = text("通话需要麦克风和通知权限。锁屏后可在通知中挂断。", 14); root.addView(error);
         connect.setOnClickListener(view -> {
             if (CallService.isActive()) { error.setText("请先挂断当前通话，再切换服务地址。"); return; }
@@ -83,7 +83,7 @@ public final class MainActivity extends Activity implements CallService.Sink {
             root.addView(text("系统 WebView 版本不支持安全原生通话，请先在系统应用商店更新 Android System WebView。", 18));
             Button back = new Button(this); back.setText("返回连接设置"); back.setOnClickListener(v -> showConnection()); root.addView(back); return;
         }
-        Button configure = new Button(this); configure.setText("苏墨儿 · 服务地址"); configure.setOnClickListener(v -> {
+        Button configure = new Button(this); configure.setText("语音陪伴助手 · 服务地址"); configure.setOnClickListener(v -> {
             if (CallService.isActive()) new AlertDialog.Builder(this).setMessage("请先挂断通话，再更换服务地址。").setPositiveButton("知道了", null).show();
             else showConnection();
         }); root.addView(configure);

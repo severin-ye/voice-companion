@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
           $('#snapshot').textContent = '实时账本 · 韩国时间';
           status('实时更新 · '+new Date(at).toLocaleString('zh-CN',{timeZone:'Asia/Seoul',hour12:false})+' · 每 10 秒刷新');
           $('#coverage').textContent = `账本始于 ${first}。灰色日期尚无调用记录，不代表零费用；首日和今日仅覆盖已记录时段。日期按 Asia/Seoul 计算。`;
-          $('#footer').textContent = '读取苏墨儿服务的生产调用账本，不发起模型调用。金额为既有价目估算，未知费用不计入比例，实际扣费须核对供应商账单。';
+          $('#footer').textContent = '读取语音陪伴助手服务的生产调用账本，不发起模型调用。金额为既有价目估算，未知费用不计入比例，实际扣费须核对供应商账单。';
           $('#login').hidden = true;
         } catch(error) { status((at ? '数据已陈旧，保留 '+new Date(at).toLocaleString('zh-CN',{timeZone:'Asia/Seoul'})+' 的数据。' : '尚未取得账本数据。') + (authorized ? ((error && error.message === '账本写入覆盖不完整，保留上次数据，请核对服务') ? error.message : '连接失败，10 秒后重试。') : '请从应用重新打开或使用连接凭据。')); }
         finally { busy = false; if (!closed && authorized && !document.hidden) timer = setTimeout(load,version !== revision ? 0 : 10000); }

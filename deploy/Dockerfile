@@ -1,4 +1,4 @@
-# Build from repository root: docker build -f deploy/Dockerfile -t sumoer-server:<version> .
+# Build from repository root: docker build -f deploy/Dockerfile -t voice-companion-server:<version> .
 FROM node:24-bookworm-slim AS build
 WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*

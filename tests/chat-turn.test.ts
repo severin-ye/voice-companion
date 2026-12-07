@@ -230,7 +230,7 @@ describe("chat turn streaming", () => {
     await runChatTurn({
       sessionId: "s-layered",
       responseId: "r-layered",
-      text: "墨儿",
+      text: "助手",
       provider: "mimo",
       sleepMode: false,
       contextRounds: 50,

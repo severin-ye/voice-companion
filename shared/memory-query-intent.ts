@@ -1,7 +1,7 @@
 // Resolve who a profile question is about before any model-generated search rewrite.
 // These are query intents, never evidence of the requested fact or its answer.
 const profile = '(?:家乡|故乡|老家|籍贯|祖籍|出身(?:地|设定)?|身世|背景|家庭|父母|父亲|母亲|出生(?:地)?|生日|年龄|几岁|多大|姓名|名字)';
-const assistant = '(?:你(?:自己|本人)?|苏墨儿|墨儿|莫儿)';
+const assistant = '(?:你(?:自己|本人)?|语音陪伴助手|助手)';
 const user = '(?:我(?:自己|本人)?|用户)';
 const profileOf = (who: string, text: string) => new RegExp(`${who}的?${profile}|${who}(?:是|来自|从)(?:哪[里儿]|何处)|${who}(?:今年|现在|目前)?(?:多大|几岁|多少岁)`, 'u').test(text);
 const itemNoun = /衣服|衣裳|睡衣|睡裙|裙子|外套|衬衫|围巾|帽子|鞋子|手套|项链|手链|戒指|雨伞|背包|杯子|茶杯|钢笔|书|玩偶|礼物|乐器|东西|物品/u;

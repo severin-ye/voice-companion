@@ -56,7 +56,7 @@ async function ensurePaired(): Promise<void> {
       body: JSON.stringify({ token }),
     });
     await response.json();
-    if (!response.ok) throw new Error("配对链接已失效，请使用当前苏墨儿服务的配对链接重新打开");
+    if (!response.ok) throw new Error("配对链接已失效，请使用当前语音陪伴助手服务的配对链接重新打开");
     const url = new URL(window.location.href); url.hash = "";
     window.history.replaceState(null, "", url);
   })().catch((error) => { pairing = undefined; throw error; });
@@ -98,7 +98,7 @@ export const api = {
       ? undefined
       : new URLSearchParams(window.location.search).get("instance") || undefined;
     if (expected && health.instanceToken !== expected) {
-      throw new Error("当前页面连接的不是启动它的苏墨儿服务实例");
+      throw new Error("当前页面连接的不是启动它的语音陪伴助手服务实例");
     }
     return health;
   },
