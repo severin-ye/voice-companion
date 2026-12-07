@@ -1,0 +1,6 @@
+{$SUMOER_DOMAIN} {
+    @compact_reads path /api/memories /api/dreams /api/history
+    encode @compact_reads gzip
+    # reverse_proxy supports WebSocket upgrades; TLS certificates are managed by Caddy.
+    reverse_proxy server:8787
+}

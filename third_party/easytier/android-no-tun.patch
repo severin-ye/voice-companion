@@ -1,0 +1,35 @@
+diff --git a/easytier/src/instance/instance.rs b/easytier/src/instance/instance.rs
+index 0f00908..427726d 100644
+--- a/easytier/src/instance/instance.rs
++++ b/easytier/src/instance/instance.rs
+@@ -1558,7 +1558,7 @@ impl Instance {
+         self.peer_packet_receiver.clone()
+     }
+ 
+-    #[cfg(mobile)]
++    #[cfg(all(mobile, feature = "tun"))]
+     pub async fn setup_nic_ctx_for_mobile(
+         nic_ctx: ArcNicCtx,
+         global_ctx: ArcGlobalCtx,
+diff --git a/easytier/src/launcher.rs b/easytier/src/launcher.rs
+index 12815d8..24208db 100644
+--- a/easytier/src/launcher.rs
++++ b/easytier/src/launcher.rs
+@@ -96,7 +96,7 @@ impl EasyTierLauncher {
+         }
+     }
+ 
+-    #[cfg(mobile)]
++    #[cfg(all(mobile, feature = "tun"))]
+     async fn run_routine_for_mobile(
+         instance: &Instance,
+         data: &EasyTierData,
+@@ -155,7 +155,7 @@ impl EasyTierLauncher {
+             }
+         });
+ 
+-        #[cfg(mobile)]
++        #[cfg(all(mobile, feature = "tun"))]
+         Self::run_routine_for_mobile(&instance, &data, &mut tasks).await;
+ 
+         instance.run().await?;

@@ -1,0 +1,39 @@
+{
+  "androidBuild": "Official source plus android-no-tun.patch; Android PIE CLI executable, not JNI shared object",
+  "license": "LGPL-3.0",
+  "upstream": "https://github.com/EasyTier/EasyTier",
+  "version": "2.6.4",
+  "runtimeAcceptance": "Not Run by packaging task",
+  "artifacts": [
+    {
+      "sha256": "da7eb2d24b5416f3d3407636949e964a0750e3f9dc53a828cb6799a57ead445d",
+      "bytes": 24395776,
+      "destination": "vendor/easytier/windows/easytier-core.exe",
+      "source": "easytier-core.exe",
+      "platform": "Windows"
+    },
+    {
+      "sha256": "c7c03a87eac7243ccbe331554624b18803010b740e311fc8cfddb573096eacac",
+      "bytes": 220032,
+      "destination": "vendor/easytier/windows/Packet.dll",
+      "source": "Packet.dll",
+      "platform": "Windows"
+    },
+    {
+      "sha256": "0beedec4eb7a34e95508f88fd9c19396a98b8ec0224a2d4b2ec4afabf2adc411",
+      "bytes": 25607896,
+      "destination": "client/generated/easytier/jniLibs/x86_64/libeasytier.so",
+      "source": "android/x86_64/libeasytier.so",
+      "platform": "Android"
+    },
+    {
+      "sha256": "dfbde88a2ede9cd42c99c8d65a08bba85386385b6513c0ed9f64c4b08711f03d",
+      "bytes": 23425616,
+      "destination": "client/generated/easytier/jniLibs/arm64-v8a/libeasytier.so",
+      "source": "android/arm64-v8a/libeasytier.so",
+      "platform": "Android"
+    }
+  ],
+  "sourceCommit": "8428a89d2dabc94c97d370ec607c6ca142473626",
+  "windowsRelease": "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-windows-x86_64-v2.6.4.zip"
+}

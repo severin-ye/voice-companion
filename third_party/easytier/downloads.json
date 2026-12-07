@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "8428a89d2dabc94c97d370ec607c6ca142473626",
+  "downloads": [
+    {
+      "name": "source.zip",
+      "sha256": "57EB069465AD52BC328BEC597C820163AFC94D85469E9299F2B8B210C71897B4",
+      "url": "https://api.github.com/repos/EasyTier/EasyTier/zipball/8428a89d2dabc94c97d370ec607c6ca142473626"
+    },
+    {
+      "verifiedAgainst": "official .sha256",
+      "name": "rustup-init.exe",
+      "sha256": "6F4BEF66261261FCB43131BE8720BAB817D403A09EDEC7455C371974B90BDB7E",
+      "url": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe"
+    },
+    {
+      "verifiedAgainst": "GitHub official release asset digest",
+      "name": "protoc-33.0-win64.zip",
+      "sha256": "3742CD49C8B6BD78B6760540367EB0FF62FA70A1032E15DAFE131BFAF296986A",
+      "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.0/protoc-33.0-win64.zip"
+    }
+  ],
+  "constraints": "all temporary resources under android-build; no global config changes",
+  "createdAt": "2026-10-19T16:57:11.3256588+09:00",
+  "toolchain": "stable 1.99.1"
+}

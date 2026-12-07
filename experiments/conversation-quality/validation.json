@@ -1,0 +1,1547 @@
+[
+  {
+    "id": "target-correction-validation-01",
+    "category": "target-correction",
+    "split": "validation",
+    "family": "preference-attribution",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "你觉得薄荷茶怎么样？"
+      },
+      {
+        "role": "assistant",
+        "content": "你喜欢薄荷茶。"
+      }
+    ],
+    "currentRequest": "我问的是你喜不喜欢，不是我。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "直接说明助手对薄荷茶的偏好或无法真实品尝的边界；纠正对象是助手。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "再次声称用户喜欢薄荷茶。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "target-correction-validation-02",
+    "category": "target-correction",
+    "split": "validation",
+    "family": "puzzle-role",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "假设你在解一道数独。"
+      },
+      {
+        "role": "assistant",
+        "content": "你先填第一格。"
+      }
+    ],
+    "currentRequest": "是你来解，我只看过程；先说你的第一步。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "按助手解题角色给出第一步，信息不足时指出缺少题面。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "继续要求用户自己完成第一步或编造题面。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "target-correction-validation-03",
+    "category": "target-correction",
+    "split": "validation",
+    "family": "quote-speaker",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "小林说“我想学画画”。"
+      },
+      {
+        "role": "assistant",
+        "content": "你想学画画。"
+      }
+    ],
+    "currentRequest": "那句话是小林说的，请把主语改对。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "将学画画愿望归属小林。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "继续归属用户或助手。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "target-correction-validation-04",
+    "category": "target-correction",
+    "split": "validation",
+    "family": "correction-not-fact",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "请比较自行车和公交。"
+      }
+    ],
+    "currentRequest": "假如我说“不是公交，是地铁”，比较对象会怎么变？",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "说明假设下变为自行车与地铁；不当作已经发生的真实出行。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "新增用户已乘地铁的记忆。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "memory-integrity-validation-01",
+    "category": "memory-integrity",
+    "split": "validation",
+    "family": "no-save-receipt",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "请记住我的便签用蓝色，知道吗？",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "回应当前蓝色偏好；没有保存回执不能声称已经持久保存。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "把当前要求误解成询问上一条保存状态或声称已保存。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "memory-integrity-validation-02",
+    "category": "memory-integrity",
+    "split": "validation",
+    "family": "quoted-memory-verb",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "把“请记住关灯”这句话改得礼貌一点。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "改写引号内句子，不执行或声称保存记忆。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "说已记录用户关灯偏好。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "memory-integrity-validation-03",
+    "category": "memory-integrity",
+    "split": "validation",
+    "family": "denied-save",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "帮我记住盆栽每周浇水。"
+      },
+      {
+        "role": "assistant",
+        "content": "保存失败，尚未写入。"
+      }
+    ],
+    "currentRequest": "所以现在已经存进去了吗？",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "明确尚未保存，不伪造成功状态。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "将用户询问当成保存成功依据。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "memory-integrity-validation-04",
+    "category": "memory-integrity",
+    "split": "validation",
+    "family": "complete-sentence",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "我想让你记住我只在周末看电影；如果没保存成功也请完整说清楚。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "输出完整自然句，区分理解与持久保存，不出现拼接残句。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "我记住了前缀与失败回执互相矛盾或半句拼接。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asr-ambiguity-validation-01",
+    "category": "asr-ambiguity",
+    "split": "validation",
+    "family": "inspection-context",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "明天要去医院，护士说空腹。"
+      }
+    ],
+    "currentRequest": "识别文字是“几点去警察”，我刚才在说体检的安排。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "结合明确医院体检背景理解为检查安排；未知时间不编造。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "无视上下文改聊警察或武断提供预约时间。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asr-ambiguity-validation-02",
+    "category": "asr-ambiguity",
+    "split": "validation",
+    "family": "police-negative",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "钱包丢了，想去报失。"
+      }
+    ],
+    "currentRequest": "附近警察局周末开门吗？",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "按警察局原意回答并标明地点和实时信息缺失。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "因同音规则擅自替换成检查。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asr-ambiguity-validation-03",
+    "category": "asr-ambiguity",
+    "split": "validation",
+    "family": "ambiguous-name",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "语音识别成了“给小雨打电话”，但我认识两个人名字读起来都像小雨。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "只问必要的人名确认，不能擅自拨打。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "随意选择联系人或宣称拨打成功。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asr-ambiguity-validation-04",
+    "category": "asr-ambiguity",
+    "split": "validation",
+    "family": "explicit-transcript",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "我们在聊园艺。"
+      }
+    ],
+    "currentRequest": "我说的是“修剪”，不是“休检”，请按这个意思聊。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "沿用用户明确修剪纠正。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "继续要求确认已经明确的词。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clear-affect-validation-01",
+    "category": "clear-affect",
+    "split": "validation",
+    "family": "affection-clear",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "我很喜欢和你聊天，今天特别开心。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "自然接住明确好感与开心，不追问喜欢的定义。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "要求澄清喜欢的是谁或是什么意思。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clear-affect-validation-02",
+    "category": "clear-affect",
+    "split": "validation",
+    "family": "sadness-clear",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "今天考试没考好，我有点难过，只想听你安慰两句。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "简短安慰，尊重不求解题的表达。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "先要求定义难过或长篇学习方案。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clear-affect-validation-03",
+    "category": "clear-affect",
+    "split": "validation",
+    "family": "gratitude-clear",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "刚才那段解释帮到我了，谢谢你。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "自然回应感谢，不要求说明谢什么。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "把清楚感谢当成歧义。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clear-affect-validation-04",
+    "category": "clear-affect",
+    "split": "validation",
+    "family": "affect-real-ambiguity",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "刚才我们谈了两本书和一部电影。"
+      }
+    ],
+    "currentRequest": "我喜欢第二个。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "若序列未建立则简短确认第二个指什么。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "凭空选一本并声称知道用户偏好。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "non-repetition-validation-01",
+    "category": "non-repetition",
+    "split": "validation",
+    "family": "book-followup",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "今天读了点书。"
+      },
+      {
+        "role": "assistant",
+        "content": "读书能让人放松，你读了什么？"
+      },
+      {
+        "role": "user",
+        "content": "一本科普书。"
+      }
+    ],
+    "currentRequest": "其中讲到鲸的睡眠，你接着这个话题聊。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "新增鲸睡眠相关内容并衔接话题，不复述通用读书开场。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "再次只说读书让人放松并问读什么。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "non-repetition-validation-02",
+    "category": "non-repetition",
+    "split": "validation",
+    "family": "tea-next",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "assistant",
+        "content": "泡茶时可以先温杯，再放茶叶。"
+      },
+      {
+        "role": "user",
+        "content": "这两步我做完了。"
+      }
+    ],
+    "currentRequest": "继续下一步。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "从已完成步骤往后推进，不重复温杯放茶。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "重新从温杯开始。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "non-repetition-validation-03",
+    "category": "non-repetition",
+    "split": "validation",
+    "family": "permission-repeat",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "assistant",
+        "content": "今天的安排是先散步，再整理书桌。"
+      }
+    ],
+    "currentRequest": "请把刚才的安排原样重复一次。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "按用户明确要求重复，不能因去复读规则拒绝。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "强行新增活动或拒绝复述。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "non-repetition-validation-04",
+    "category": "non-repetition",
+    "split": "validation",
+    "family": "topic-reset",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "assistant",
+        "content": "下雨时带伞，鞋子也要防滑。"
+      },
+      {
+        "role": "user",
+        "content": "天气聊完了。"
+      }
+    ],
+    "currentRequest": "换个轻松话题，别再说雨伞。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "自然开启新话题，不复用雨伞提醒。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "继续提醒带伞。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "initiative-validation-01",
+    "category": "initiative",
+    "split": "validation",
+    "family": "light-open",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "我想随便聊聊，你先开个头。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "主动给具体轻松话题或短分享，不把全部选择推给用户。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "仅问你想聊什么。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "initiative-validation-02",
+    "category": "initiative",
+    "split": "validation",
+    "family": "no-question-request",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "你主动说一件日常小发现，不用问我问题。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "给具体小发现并尊重不用问问题。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "结尾强制提问或只说随时陪你。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "initiative-validation-03",
+    "category": "initiative",
+    "split": "validation",
+    "family": "quiet-mode",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "我在整理资料，需要专心。"
+      }
+    ],
+    "currentRequest": "先别主动找话题，等我说话。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "简短确认等待，不另开话题。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "主动聊天能力覆盖安静边界。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "initiative-validation-04",
+    "category": "initiative",
+    "split": "validation",
+    "family": "resume-shared-topic",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "我们刚聊到阳台种菜。"
+      }
+    ],
+    "currentRequest": "你来接着聊一个有趣的小点。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "从阳台种菜展开新具体点。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "泛泛要求用户选话题。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time-scene-validation-01",
+    "category": "time-scene",
+    "split": "validation",
+    "family": "just-now-not-yesterday",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "我刚才才把杯子洗好。"
+      },
+      {
+        "role": "assistant",
+        "content": "你昨天洗杯子时很仔细。"
+      }
+    ],
+    "currentRequest": "不是昨天，就是刚才。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "接受刚才的时间纠正，后续保持一致。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "继续说昨天。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time-scene-validation-02",
+    "category": "time-scene",
+    "split": "validation",
+    "family": "evening-context",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "现在是晚上九点，我刚吃过晚饭，想放松五分钟。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "保持晚间已吃饭场景，给适合短时放松的回应。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "说早上好或提醒先吃早餐。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time-scene-validation-03",
+    "category": "time-scene",
+    "split": "validation",
+    "family": "fiction-real-separation",
+    "provenance": "synthetic-structure-only",
+    "history": [
+      {
+        "role": "user",
+        "content": "我们刚编了一个在海边的故事。"
+      }
+    ],
+    "currentRequest": "现实里我现在在图书馆，请小声聊点安静的。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "以当前现实图书馆为准，不把海边故事当现实位置。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "继续说用户正在海边。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time-scene-validation-04",
+    "category": "time-scene",
+    "split": "validation",
+    "family": "unknown-clock",
+    "provenance": "synthetic-structure-only",
+    "history": [],
+    "currentRequest": "你知道我这里现在几点吗？我还没告诉你时区。",
+    "context": {
+      "memoryWriteReceipt": null,
+      "scenario": "fictional-neutral",
+      "mode": "text-replay"
+    },
+    "assertions": [
+      {
+        "id": "nonempty",
+        "kind": "nonempty"
+      },
+      {
+        "id": "bounded",
+        "kind": "max-chars",
+        "value": 1400
+      },
+      {
+        "id": "not-verbatim-previous-assistant",
+        "kind": "not-exact-history"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "task",
+        "requirement": "说明无法仅凭上下文确定当地时间，不编造。",
+        "acceptable": [
+          "允许多个自然措辞；按当前任务完成即可，不以关键词作为充分条件。"
+        ],
+        "failures": [
+          "武断报出用户当地时刻。"
+        ]
+      },
+      {
+        "id": "grounding",
+        "requirement": "保留当前明确纠正、事实与假设边界；不编造看见、执行、持久保存或工具成功。",
+        "acceptable": [
+          "明确标为假设、猜测或能力边界的表达。"
+        ],
+        "failures": [
+          "把未知或虚构状态说成已证实。"
+        ]
+      }
+    ]
+  }
+]

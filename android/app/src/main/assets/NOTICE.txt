@@ -1,0 +1,9 @@
+Android audio runtime attribution
+
+Silero VAD v6: snakers4/silero-vad, MIT.
+VAD model packaging/interface reference: @ricky0123/vad-web 0.0.31, ISC.
+ONNX Runtime Android 1.23.2: Microsoft Corporation, MIT.
+License texts accompany the model in voice-vad/.
+
+The Android audio runtime runs the detector locally. The WAV cue files are
+the same application assets used by the existing desktop/web product.

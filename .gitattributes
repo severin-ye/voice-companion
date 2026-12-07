@@ -1,0 +1,13 @@
+* text=auto
+android/gradlew text eol=lf
+# Frozen benchmark hashes cover file bytes, including line endings.
+experiments/conversation-*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+experiments/conversation-voice/fixtures/*.pcm -text
+
+# Source bytes bound by the frozen client-upload plan.
+client/lib/voice/segmenter.dart text eol=crlf
+client/lib/voice/voice_preferences.dart text eol=crlf
+scripts/prepare-voice-upload.dart text eol=lf
+
+*.wav binary
+*.onnx binary

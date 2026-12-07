@@ -1,0 +1,11 @@
+# Windows Bluetooth native checks
+
+Run `run_sumoer_bluetooth_native.ps1 -OutputDirectory <task-runtime-directory>` using the existing VS2022 BuildTools. It compiles the production bridge and the test executable with `/W4 /WX`; it never installs dependencies or builds Flutter. Add `-Probe` to register/unregister the real local RFCOMM service twice without connecting a phone. Probe success proves local radio/socket/SDP setup and cleanup, not phone transfer, pairing, TLS, audio or installed application acceptance.
+
+The TCP loopback transport injection exercises the same MUX parser/queues. Tests force short writes and fragment the hello/header/payload, check two binary streams and EOF, reject invalid hello/version/type/length/ID, duplicate/decreasing OPEN and the 33rd simultaneous stream, and check RESET isolation including DATA already in flight after a failed connect. These are socket protocol checks, not real Bluetooth end-to-end evidence.
+
+Protocol v1 uses the eight bytes `53 4D 42 54 01 00 00 00` and the server echoes them unchanged. Frames have `type:uint8, streamId:uint32BE, length:uint32BE`, followed by the payload. Only the client sends OPEN (1), with length zero and strictly increasing nonzero IDs. DATA (2) has 1–16384 bytes; CLOSE (3) and RESET (4) have length zero. The destination is always the application's supplied local HTTPS port at `127.0.0.1`. All TLS/WSS bytes stay opaque.
+
+Each session has at most 32 active streams and bounds queued bytes to 256KiB per stream and 2MiB per session. There are at most four RFCOMM sessions and one reactor thread. Recently terminated IDs have a bounded set of 64 tombstones lasting ten seconds; their already-in-flight DATA/CLOSE/RESET are discarded. This tolerates a RESET or EOF crossing data in the other direction. OPEN never reuses an ID; never-opened IDs and malformed frames terminate the whole session. Tombstones expire and are evicted oldest first.
+
+The host socket requires Windows Bluetooth authentication and encryption before accept can succeed. The app does not install drivers, change system routes, implement PAN, decrypt TLS or programmatically change pairing/trust. The normal Windows pairing UI may appear if the OS needs authentication. Registration uses the fixed service UUID `f67a5b3e-8a66-4d8f-9f1b-1fe3256983a1` and is removed on stop/destruction.

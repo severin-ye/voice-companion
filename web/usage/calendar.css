@@ -1,0 +1,721 @@
+
+      :root {
+        --paper: #f7f9f5;
+        --white: #fff;
+        --ink: #173e32;
+        --muted: #60756b;
+        --jade: #2f7960;
+        --light: #e9f2e9;
+        --line: #dbe5dc;
+        --gold: #99753a;
+        --radius: 18px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.6 "Microsoft YaHei",
+          "PingFang SC",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.45;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #b28b42;
+        outline-offset: 3px;
+      }
+      button,
+      input,
+      select {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 9px;
+        padding: 9px 13px;
+      }
+      button:hover:not(:disabled) {
+        background: var(--light);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-family: "STSong", "SimSun", serif;
+        font-size: 31px;
+        letter-spacing: 2px;
+        font-weight: 600;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      small {
+        font-size: 12px;
+      }
+      .shell {
+        max-width: 1400px;
+        margin: auto;
+        padding: 32px 40px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .seal {
+        width: 42px;
+        height: 42px;
+        border-radius: 50% 50% 45% 45%;
+        background: var(--ink);
+        color: #d4e5c8;
+        display: grid;
+        place-items: center;
+        font-family: serif;
+        font-size: 23px;
+      }
+      .snapshot {
+        text-align: right;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .lead {
+        margin: 24px 0 16px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .api-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 13px;
+      }
+      .api-card {
+        text-align: left;
+        padding: 18px 19px;
+        border-radius: var(--radius);
+        background: var(--white);
+        min-width: 0;
+      }
+      .api-card.active {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      .api-card.active small {
+        color: #c4dccd;
+      }
+      .api-name {
+        font-weight: 600;
+        display: block;
+      }
+      .money {
+        font-size: 23px;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+        display: block;
+        margin: 5px 0;
+        overflow-wrap: anywhere;
+      }
+      .api-card small {
+        display: block;
+      }
+      .controls {
+        margin: 24px 0 18px;
+        display: flex;
+        gap: 14px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+      }
+      .field input,
+      .field select {
+        font-size: 14px;
+        min-width: 145px;
+      }
+      .quick {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .quick button {
+        padding: 9px 12px;
+      }
+      .main-grid {
+        display: grid;
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 23px;
+        min-width: 0;
+      }
+      .calendar-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+      .calendar-head button {
+        padding: 5px 12px;
+      }
+      .calendar-head h3 {
+        font-size: 17px;
+      }
+      .calendar-mode {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 13px;
+      }
+      .calendar-mode button {
+        font-size: 12px;
+        padding: 5px 11px;
+      }
+      .selected {
+        background: var(--ink) !important;
+        color: #fff !important;
+        border-color: var(--ink) !important;
+      }
+      .week,
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .week {
+        font-size: 11px;
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .day {
+        padding: 5px 1px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        text-align: center;
+        min-height: 62px;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        min-width: 0;
+      }
+      .day .day-cost {
+        font-size: 9px;
+        letter-spacing: -0.3px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      .day.range {
+        background: var(--light);
+      }
+      .day.edge {
+        background: var(--ink);
+        color: #fff;
+      }
+      .day:disabled {
+        opacity: 1;
+        background: #f6f7f4;
+        color: #a5b0a8;
+      }
+      .day.partial:after {
+        content: "•";
+        font-size: 11px;
+        line-height: 8px;
+        color: var(--gold);
+      }
+      .day.edge.partial:after {
+        color: #e8d3a5;
+      }
+      .calendar-help {
+        font-size: 12px;
+        margin-top: 13px;
+        color: var(--muted);
+      }
+      .coverage {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .chart-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 16px;
+      }
+      .chart-head h2 {
+        line-height: 1.5;
+      }
+      .segmented {
+        display: flex;
+        background: #f0f4ef;
+        border-radius: 10px;
+        padding: 3px;
+        flex-shrink: 0;
+      }
+      .segmented button {
+        border: 0;
+        background: transparent;
+        padding: 6px 14px;
+        font-size: 13px;
+      }
+      .summary {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding: 16px 0 20px;
+        border-top: 1px solid var(--line);
+      }
+      .summary strong {
+        font-size: 25px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        display: block;
+      }
+      .summary small {
+        display: block;
+      }
+      .notice {
+        background: #f5f7ef;
+        color: #687747;
+        font-size: 12px;
+        padding: 10px 13px;
+        border-radius: 8px;
+        margin: 0 0 17px;
+      }
+      .empty {
+        padding: 50px 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .tree details {
+        margin: 5px 0;
+      }
+      .tree details:not(.usage-details) > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 12px;
+        border-radius: 8px;
+        background: #f1f6f0;
+      }
+      .tree details:not(.usage-details) > summary::-webkit-details-marker {
+        display: none;
+      }
+      .tree details:not(.usage-details) > summary:before {
+        content: "›";
+        font-size: 20px;
+        line-height: 1;
+      }
+      .tree details:not(.usage-details)[open] > summary:before {
+        transform: rotate(90deg);
+      }
+      .tree .label {
+        flex: 1;
+        overflow-wrap: anywhere;
+      }
+      .tree .right {
+        text-align: right;
+        font-size: 13px;
+        flex: 0 1 auto;
+      }
+      .tree .right small {
+        display: block;
+      }
+      .tree .children {
+        margin: 5px 0 9px 17px;
+        padding-left: 11px;
+        border-left: 1px solid #cbdacf;
+      }
+      .tree .leaf {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 8px;
+        border-bottom: 1px solid #edf1ec;
+        font-size: 13px;
+      }
+      .bar {
+        height: 4px;
+        background: #dce9da;
+        border-radius: 3px;
+        margin-top: 5px;
+        width: 100%;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--jade);
+        border-radius: 3px;
+      }
+      .pie-layout {
+        display: grid;
+        grid-template-columns: minmax(200px, 1fr) minmax(190px, 1fr);
+        gap: 25px;
+        align-items: center;
+      }
+      .pie-box {
+        position: relative;
+        max-width: 310px;
+        margin: auto;
+        width: 100%;
+      }
+      .pie-box svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .pie-center {
+        position: absolute;
+        inset: 30%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        pointer-events: none;
+        font-size: 12px;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .pie-center b {
+        font-size: 17px;
+      }
+      .legend {
+        display: grid;
+        gap: 8px;
+      }
+      .legend button {
+        border: 0;
+        border-radius: 8px;
+        background: #f6f8f4;
+        text-align: left;
+        padding: 10px;
+        display: flex;
+        gap: 9px;
+        align-items: start;
+        width: 100%;
+      }
+      .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-top: 6px;
+        flex-shrink: 0;
+      }
+      .legend button:disabled {
+        opacity: 1;
+      }
+      .legend-text {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .legend-value {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        text-align: right;
+      }
+      .legend-value small {
+        display: block;
+      }
+      .back {
+        font-size: 12px;
+        padding: 5px 10px;
+        margin-bottom: 15px;
+      }
+      .subtext {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 18px 0 0;
+      }
+      .error {
+        color: #8b3f2c;
+        font-size: 13px;
+        margin: -6px 0 15px;
+      }
+      .footer {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 23px 0 10px;
+        max-width: 1000px;
+      }
+      .usage {
+        font-size: 11px;
+        color: var(--muted);
+        padding-top: 3px;
+        overflow-wrap: anywhere;
+      }
+      .active .usage {
+        color: #c4dccd;
+      }
+      .calendar-legend {
+        display: flex;
+        gap: 12px;
+        font-size: 11px;
+        margin-top: 14px;
+        color: var(--muted);
+      }
+      .legend-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--gold);
+        margin-right: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 1500px) {
+        .shell {
+          padding-top: 45px;
+        }
+      }
+      @media (max-width: 1000px) {
+        .shell {
+          padding: 24px;
+        }
+        .main-grid {
+          grid-template-columns: 310px minmax(0, 1fr);
+        }
+        .panel {
+          padding: 18px;
+        }
+        .pie-layout {
+          grid-template-columns: 1fr;
+        }
+        .chart-head {
+          flex-direction: column;
+        }
+        .money {
+          font-size: 21px;
+        }
+      }
+      @media (max-width: 740px) {
+        .shell {
+          padding: 20px 14px;
+        }
+        .top {
+          align-items: start;
+        }
+        .snapshot {
+          max-width: 125px;
+          font-size: 10px;
+        }
+        h1 {
+          font-size: 23px;
+          letter-spacing: 1px;
+        }
+        .seal {
+          width: 33px;
+          height: 33px;
+          font-size: 19px;
+        }
+        .brand {
+          gap: 9px;
+        }
+        .lead {
+          align-items: start;
+          flex-direction: column;
+          gap: 3px;
+          margin-top: 19px;
+        }
+        .api-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .api-card {
+          padding: 13px;
+        }
+        .money {
+          font-size: 17px;
+        }
+        .api-card small {
+          font-size: 10px;
+        }
+        .controls {
+          gap: 10px;
+        }
+        .field {
+          flex: 1;
+          min-width: 120px;
+        }
+        .field input,
+        .field select {
+          min-width: 0;
+          width: 100%;
+        }
+        .main-grid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .calendar .day {
+          min-height: 60px;
+        }
+        .day .day-cost {
+          font-size: 10px;
+        }
+        .chart-head {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        .chart-head h2 {
+          font-size: 17px;
+        }
+        .summary {
+          gap: 20px;
+        }
+        .summary strong {
+          font-size: 22px;
+        }
+        .pie-layout {
+          grid-template-columns: 1fr;
+        }
+        .pie-box {
+          max-width: 280px;
+        }
+        .tree details:not(.usage-details) > summary {
+          padding: 10px 8px;
+        }
+        .tree .children {
+          margin-left: 7px;
+          padding-left: 7px;
+        }
+        .tree .right {
+          font-size: 11px;
+        }
+        .footer {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        button {
+          transition: background 0.15s;
+        }
+      }
+
+      .api-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+      .usage-details {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px !important;
+      }
+      .usage-details > summary {
+        cursor: pointer;
+        display: list-item;
+        padding: 3px 0;
+        background: none;
+        list-style: disclosure-closed;
+      }
+      .usage-details[open] > summary {
+        list-style: disclosure-open;
+      }
+      .usage-details p {
+        padding: 7px 0;
+        max-width: 400px;
+      }
+      .day .day-cost {
+        font-size: 11px;
+        white-space: nowrap;
+        letter-spacing: -0.4px;
+      }
+      @media (max-width: 740px) {
+        .top {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .snapshot {
+          text-align: left;
+          max-width: none;
+          font-size: 11px;
+        }
+        .snapshot {
+          white-space: normal !important;
+        }
+        h1 {
+          white-space: nowrap;
+        }
+        .tree details:not(.usage-details) > summary {
+          padding: 10px 8px;
+        }
+      }
+      @media (max-width: 390px) {
+        .shell {
+          padding: 18px 8px;
+        }
+        .main-grid > aside.panel {
+          padding: 16px 8px;
+        }
+        .week,
+        .calendar {
+          gap: 2px;
+        }
+        .day {
+          padding: 5px 0;
+        }
+        .day .day-cost {
+          font-size: 11px;
+          letter-spacing: -0.55px;
+        }
+      }
+    
+#legacyFrame{width:100%;height:800px;border:0}#liveStatus{font-size:13px;color:#657168}#login input{max-width:100%}#login[hidden]{display:none}
+
+.breadcrumb{font-size:12px;margin-bottom:12px}.block{display:block}.small{font-size:13px}

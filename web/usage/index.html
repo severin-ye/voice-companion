@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>苏墨儿费用看板</title><link rel="stylesheet" href="/usage/calendar.css"><script src="/usage/calendar.js"></script></head><body>
+    <main class="shell">
+      <header class="top">
+        <div class="brand">
+          <span class="seal" aria-hidden="true">墨</span>
+          <h1>苏墨儿费用看板</h1>
+        </div>
+        <div class="snapshot" id="snapshot"></div>
+      </header>
+      <section id="login" class="panel" hidden><h2>连接你的苏墨儿</h2><p>服务重启或链接失效后，请从应用重新打开，也可使用当前连接凭据。</p><form id="connect-form"><label>连接凭据<input id="credential" type="password" autocomplete="off" required></label><button>连接</button></form><p id="login-message" role="alert"></p></section><p id="liveStatus" role="status">正在读取实时账本…</p><button id="refresh" type="button">刷新</button><section aria-labelledby="apiHeading">
+        <div class="lead">
+          <h2 id="apiHeading">不同 API，花在哪里</h2>
+          <small id="overviewRange"></small>
+        </div>
+        <div class="api-grid" id="apiCards"></div>
+      </section>
+      <form class="controls" id="filters">
+        <label class="field"
+          >查看 API<select id="apiFilter" aria-label="查看 API"></select></label
+        ><label class="field"
+          >开始日期<input id="startDate" type="date" required /></label
+        ><label class="field"
+          >结束日期<input id="endDate" type="date" required /></label
+        ><button id="applyRange" type="submit">查看</button>
+        <div class="quick">
+          <button type="button" data-quick="today">今日</button
+          ><button type="button" data-quick="week">近 7 日</button
+          ><button type="button" data-quick="all">所有记录</button>
+        </div>
+      </form>
+      <p id="rangeError" class="error" role="alert" hidden></p>
+      <div class="main-grid">
+        <aside class="panel" aria-label="费用日历">
+          <div class="calendar-head">
+            <button id="prevMonth" aria-label="上个月">‹</button>
+            <h3 id="monthTitle"></h3>
+            <button id="nextMonth" aria-label="下个月">›</button>
+          </div>
+          <div class="calendar-mode">
+            <button id="singleMode" class="selected" aria-pressed="true">
+              选择单日</button
+            ><button id="rangeMode" aria-pressed="false">选择区间</button>
+          </div>
+          <div class="week" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span
+            ><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div id="calendar" class="calendar" aria-label="选择日期"></div>
+          <p class="calendar-help" id="calendarHelp">
+            点日期查看当天费用。切换“选择区间”后，依次选择开始和结束日期。
+          </p>
+          <div class="calendar-legend">
+            <span><i class="legend-dot"></i>部分覆盖</span
+            ><span>—：未采集</span>
+          </div>
+          <p class="coverage" id="coverage"></p>
+        </aside>
+        <section class="panel" aria-labelledby="chartTitle">
+          <div class="chart-head">
+            <h2 id="chartTitle"></h2>
+            <div class="segmented" aria-label="图表形式">
+              <button id="treeToggle" class="selected" aria-pressed="true">
+                树状图</button
+              ><button id="pieToggle" aria-pressed="false">饼状图</button>
+            </div>
+          </div>
+          <div id="summary" class="summary" aria-live="polite"></div>
+          <p id="notice" class="notice"></p>
+          <div id="visualization"></div>
+          <p class="subtext">
+            图形统一按已知费用的估算上限计算面积 /
+            长度。未知费用不计入占比；区间金额保留既有价目的不确定性。
+          </p>
+        </section>
+      </div>
+      <details id="legacy"><summary>调用明细、余额、异常与原有导出</summary><p><a href="/usage/legacy.html" target="_blank" rel="noopener">打开完整调用明细、余额、异常与导出</a></p></details><footer class="footer" id="footer"></footer>
+    </main>
+    </body></html>

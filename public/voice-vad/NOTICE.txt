@@ -1,0 +1,11 @@
+Offline speech classification assets
+
+Silero VAD v6 model: snakers4/silero-vad (MIT), distributed by
+@ricky0123/vad-web 0.0.31. See LICENSE-Silero.txt.
+Model interface (64 sample context, 512 sample frame and recurrent state)
+adapted from @ricky0123/vad-web 0.0.31 (ISC). See LICENSE-vad-web.txt.
+ONNX Runtime Web 1.30.0 (MIT), Microsoft Corporation.
+See LICENSE-ONNXRuntime.txt.
+
+prepare-vad-assets.mjs copies fixed npm package assets into this directory.
+Model and WASM run locally, single-threaded; no CDN runtime requests.

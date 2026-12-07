@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "sumoer.conversation-benchmark.v1",
+  "frozenAt": "2026-11-11",
+  "status": "frozen-before-first-product-test",
+  "provenance": "Synthetic neutral scenarios authored from issue structures; no private conversation copied. Public methods referenced, no source dataset rows/code copied.",
+  "counts": {
+    "validation": 28,
+    "test": 28,
+    "perCategoryPerSplit": 4
+  },
+  "partition": "All scenario families disjoint. No same template with renamed entities across splits. Test scenarios and rubrics must not be tuned against before the first formal run; any subsequent change requires new suite version and preserves original artifacts.",
+  "files": {
+    "validation.json": "fe9d8a4fb7f1bb20d0e2941a29d189ef1aa0ec55143170415b854a294bd9cad6",
+    "test.json": "21909520b199dd1b0487a37037bae9a07dd650fe55be93770de559b13adbf060"
+  },
+  "qualityGate": "100% deterministic assertions AND all rubric items pass with output-hash-bound human/independent-model review; mock never product pass.",
+  "latencyTargets": {
+    "meanMs": 5000,
+    "p90Ms": 10000,
+    "hardMaximumMs": 10000,
+    "origin": "user speech ended",
+    "endpoint": "first actual answer audio device playback; filler/cue excluded"
+  },
+  "sources": [
+    "https://arxiv.org/abs/2410.15553",
+    "https://arxiv.org/abs/2310.20410",
+    "https://arxiv.org/abs/2501.17399",
+    "https://arxiv.org/abs/2405.12063",
+    "https://aclanthology.org/2020.sigdial-1.28/"
+  ],
+  "localReference": "experiments/preflight-decision-cases.json: synthetic/negative-case structure only"
+}

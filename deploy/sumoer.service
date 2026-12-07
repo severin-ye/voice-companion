@@ -1,0 +1,30 @@
+[Unit]
+Description=Sumoer standalone API and voice server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sumoer
+Group=sumoer
+WorkingDirectory=/opt/sumoer/current
+StateDirectory=sumoer
+StateDirectoryMode=0700
+Environment=NODE_ENV=production
+Environment=SUMOER_DATA_DIR=/var/lib/sumoer
+Environment=SUMOER_ENV_PATH=/etc/sumoer/server.env
+Environment=SUMOER_LISTEN_HOST=127.0.0.1
+Environment=SUMOER_PORT=8787
+ExecStart=/usr/bin/node /opt/sumoer/current/scripts/start-server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sumoer
+
+[Install]
+WantedBy=multi-user.target

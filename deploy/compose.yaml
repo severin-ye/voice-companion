@@ -1,0 +1,39 @@
+services:
+  server:
+    image: sumoer-server:${SUMOER_IMAGE_TAG:?Set SUMOER_IMAGE_TAG to the tested release version}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      SUMOER_DATA_DIR: /var/lib/sumoer
+      SUMOER_ENV_PATH: /run/secrets/server.env
+      SUMOER_LISTEN_HOST: 0.0.0.0
+      SUMOER_PORT: "8787"
+    volumes:
+      - sumoer-data:/var/lib/sumoer
+      - ${SUMOER_PRIVATE_ENV_FILE:?Set absolute path to private server.env}:/run/secrets/server.env:ro
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SUMOER_DOMAIN: ${SUMOER_DOMAIN:?Set your public DNS domain}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [backend]
+    depends_on:
+      server:
+        condition: service_healthy
+networks:
+  backend:
+volumes:
+  sumoer-data:
+  caddy-data:
+  caddy-config:

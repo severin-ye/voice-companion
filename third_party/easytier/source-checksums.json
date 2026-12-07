@@ -1,0 +1,6 @@
+{
+  "originalBuildPatchSha256": "b5fcd1bb01e1c9afb14abef08f871e60b0dc23db9865dc6dbc856d9aec53dd06",
+  "portablePatchSha256": "088435fb45bb24dfd786ba3bdebf1badf55ba9678009847c8b652ff6fb561724",
+  "note": "Patch headers normalized to repository-relative paths; the three source changes are unchanged.",
+  "cargoLockSha256": "8251ad8841694cccdeece7e086b7750d66ec93500c7b9c9879e43791fd53dca9"
+}
